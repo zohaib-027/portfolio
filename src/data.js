@@ -175,6 +175,24 @@ export const projects = [
     demoUrl: "https://wahabauto.netlify.app/",
     githubUrl: "https://github.com/zohaib-027",
   },
+  {
+    title: "UI Studio — Digital Design & Web Agency",
+    description:
+      "A modern, responsive creative agency and UI/UX studio web application featuring smooth animations, interactive service showcases, and high-converting layouts.",
+    tech: ["React", "Tailwind CSS", "Framer Motion", "UI/UX Design"],
+    gradient: "from-cyan-500/40 via-blue-600/30 to-indigo-900/50",
+    glow: "rgba(34, 211, 238, 0.35)",
+    demoUrl: "https://uistudio1.netlify.app/",
+  },
+  {
+    title: "Al-Haramain Travel & Services",
+    description:
+      "A full-featured travel, Hajj & Umrah packages, and booking portal built with a clean user interface, package comparison views, and instant inquiry workflows.",
+    tech: ["React", "JavaScript", "Tailwind CSS", "Responsive UI"],
+    gradient: "from-emerald-500/40 via-teal-600/30 to-slate-900/50",
+    glow: "rgba(16, 185, 129, 0.35)",
+    demoUrl: "https://alharamain77.netlify.app/",
+  },
 ];
 
 // Timeline
