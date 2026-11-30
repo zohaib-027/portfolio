@@ -1,4 +1,4 @@
-import { ExternalLink, Github, ArrowUpRight, Layers, Sparkles } from "lucide-react";
+import { ExternalLink, ArrowUpRight, Layers, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { Section } from "../components/Section";
 import { TiltCard } from "../components/TiltCard";
@@ -153,7 +153,7 @@ export function Projects() {
                     </div>
                   </div>
 
-                  {/* Bottom Action Bar: Live Demo & Optional GitHub Source */}
+                  {/* Bottom Action Bar: Live Demo Only */}
                   <div className="relative z-10 mt-6 sm:mt-7 flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between px-1">
                     {project.demoUrl && (
                       <a
@@ -167,21 +167,9 @@ export function Projects() {
                       </a>
                     )}
 
-                    {project.githubUrl ? (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white/80 transition-all duration-300 hover:border-cyan-300/40 hover:bg-cyan-400/10 hover:text-cyan-200"
-                      >
-                        <Github size={16} />
-                        <span>Source Code</span>
-                      </a>
-                    ) : (
-                      <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] text-white/40">
-                        Production Deployment
-                      </span>
-                    )}
+                    <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] text-white/40">
+                      Production Deployment
+                    </span>
                   </div>
                 </TiltCard>
               </motion.div>
