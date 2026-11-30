@@ -22,7 +22,7 @@ export function Projects() {
           >
             <TiltCard className="flex h-full flex-col justify-between p-5 sm:p-6" glow={project.glow}>
               <div>
-                {/* Visual Glassmorphic Preview Header */}
+                {/* Visual Preview Header (Displays image from data.js) */}
                 <div className="group relative mb-7 aspect-[16/10] overflow-hidden rounded-[1.35rem] border border-white/10 bg-black/40">
                   {project.image ? (
                     <>
@@ -31,7 +31,7 @@ export function Projects() {
                         alt={project.title}
                         className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       />
-                      {/* Subtle overlay for window controls visibility */}
+                      {/* Subtle dark gradient so top-left 3 dots stay clearly visible */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/25" />
                     </>
                   ) : (
@@ -39,7 +39,7 @@ export function Projects() {
                       <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-90`} />
                       <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,.22),transparent_32%,rgba(0,0,0,.35)_70%)]" />
                       
-                      {/* Glass Card Inner Mock Content */}
+                      {/* Fallback Glass Card Inner Mock Content */}
                       <div className="absolute inset-x-8 bottom-8 rounded-2xl border border-white/20 bg-black/[0.28] p-5 backdrop-blur-xl">
                         <div className="mb-4 flex h-6 w-32 items-center rounded-full bg-white/80 px-3 font-mono text-[10px] font-bold tracking-wider text-black/80">
                           {project.tech[0]}
@@ -53,7 +53,7 @@ export function Projects() {
                     </>
                   )}
                   
-                  {/* Mock Window Controls */}
+                  {/* Mock Window Controls (3 dots) */}
                   <div className="absolute left-5 top-5 z-10 flex gap-2">
                     <span className="h-3 w-3 rounded-full bg-white/80 shadow" />
                     <span className="h-3 w-3 rounded-full bg-white/50 shadow" />
