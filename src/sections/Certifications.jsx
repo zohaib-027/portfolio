@@ -9,7 +9,7 @@ export function Certifications() {
     <Section 
       id="certificates" 
       eyebrow="Verified Credentials" 
-      title="Cisco Certifications & Technical Training Qualifications."
+      title="Certificates"
     >
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {certifications.map((cert, index) => (

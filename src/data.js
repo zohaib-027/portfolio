@@ -143,7 +143,37 @@ export const certifications = [
     description: "Responsive layouts, Flexbox, CSS Grid, custom styling, transitions, and media queries.",
     type: "Cisco Certified",
     color: "from-cyan-400 to-blue-500"
-  }
+  },
+  {
+    title: "Software Engineer",
+    organization: "HackerRank",
+    description:
+      "Passed the HackerRank role certification test demonstrating strong software engineering fundamentals, problem-solving, and full-stack development capabilities.",
+    date: "21 Oct, 2026",
+    type: "Role Certification",
+    details: "Credential ID: 960EBFC72ECA",
+    color: "from-emerald-500 to-teal-700",
+  },
+  {
+    title: "Node.js (Intermediate)",
+    organization: "HackerRank",
+    description:
+      "Verified intermediate proficiency in Node.js runtime, asynchronous programming, event-driven architecture, and backend API development.",
+    date: "21 Oct, 2026",
+    type: "Skill Certification",
+    details: "Credential ID: C76EB6BEED5B",
+    color: "from-green-500 to-emerald-700",
+  },
+  {
+    title: "Full Stack Development Internship (LOR)",
+    organization: "Progree",
+    description:
+      "Awarded Letter of Recommendation for completing a 1-month Virtual Internship Program in Full Stack Development, recognized for analytical skills and team collaboration.",
+    date: "2026",
+    type: "Letter of Recommendation",
+    details: "Verification ID: PG-769 | Student ID: B7/1017",
+    color: "from-blue-600 to-indigo-800",
+  },
 ];
 
 // All Projects
@@ -203,16 +233,40 @@ export const projects = [
 // Timeline
 export const timeline = [
   {
+    year: "2026 - Present",
+    title: "Frontend Developer Intern",
+    subtitle: "Septem Systems",
+    text: "Currently working as a Frontend Developer Intern, building responsive, high-performance user interfaces and modern web components using React, Tailwind CSS, and JavaScript."
+  },
+  {
+    year: "Oct 2026",
+    title: "Software Engineer & Node.js (Intermediate) Certifications",
+    subtitle: "HackerRank",
+    text: "Passed HackerRank's Software Engineer Role Certification (ID: 960EBFC72ECA) and Node.js Intermediate Skill Certification (ID: C76EB6BEED5B), validating full-stack and backend API development expertise."
+  },
+  {
+    year: "2026",
+    title: "Full Stack Development Virtual Internship",
+    subtitle: "Progree",
+    text: "Completed a 1-month virtual internship program in Full Stack Development and earned a Letter of Recommendation (ID: PG-769) for analytical problem-solving, adaptability, and team collaboration."
+  },
+  {
+    year: "Jun 2026",
+    title: "Front End (Web Development) Workplace Training",
+    subtitle: "Adan Technology (Pvt) Ltd",
+    text: "Completed formal workplace software training in Front End Web Development (Batch: Q3-2025 | Ref: 988), focusing on production-grade web development practices."
+  },
+  {
+    year: "Jul 2025",
+    title: "Programming & Web Essentials Certifications",
+    subtitle: "Cisco Networking Academy & Adan Institute of Technology",
+    text: "Earned 5 verified Cisco certifications: C++ Advanced, C++ Essentials 2, JavaScript Essentials 1, HTML Essentials, and CSS Essentials, mastering OOP, ES6+ logic, and responsive layouts."
+  },
+  {
     year: "2022 - 2026",
     title: "BS Software Engineering (CGPA: 2.99/4.00)",
     subtitle: "University of Gujrat",
     text: "Studied core Software Engineering paradigms, Data Structures & Algorithms, Object-Oriented Programming, Operating Systems, Database Systems, Computer Networks, and Web Architectures."
-  },
-  {
-    year: "2025 - 2026",
-    title: "Web Development Training & Certifications",
-    subtitle: "Adan Technology & Cisco Networking Academy",
-    text: "Successfully completed workplace training in Front End Web Development along with multiple Cisco certifications in C++, JavaScript, HTML, and CSS."
   },
   {
     year: "2020 - 2022",
