@@ -39,7 +39,7 @@ export function Hero() {
           <div className="mb-6 flex flex-wrap items-center gap-2.5">
             <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-emerald-200 backdrop-blur-xl">
               <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)] animate-pulse" />
-              <span className="truncate">Frontend Intern @ Septem Systems</span>
+              <span className="truncate">Full Stack @ Aasitech • Intern @ Septem Systems</span>
             </span>
 
             <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-cyan-300/20 bg-cyan-400/[0.07] px-3.5 py-1.5 text-xs font-medium text-cyan-200 backdrop-blur-xl">
@@ -166,7 +166,7 @@ export function Hero() {
             <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.025] px-3.5 py-2.5">
               <Briefcase size={15} className="shrink-0 text-cyan-300" />
               <span className="truncate text-xs font-medium text-white/75">
-                Septem Systems Intern
+                Aasitech &amp; Septem Systems
               </span>
             </div>
 
@@ -199,3 +199,4 @@ export function Hero() {
     </section>
   );
 }
+```[cite: 15]
