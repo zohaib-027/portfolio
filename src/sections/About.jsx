@@ -18,7 +18,7 @@ const coreHighlights = [
   {
     icon: Globe,
     title: "Industry Experience",
-    detail: "Frontend Developer Intern @ Septem Systems",
+    detail: "Full Stack @ Aasitech & Intern @ Septem Systems",
   },
 ];
 
@@ -56,7 +56,7 @@ export function About() {
             <div className="mb-5 sm:mb-6 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
               <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 sm:px-3.5 py-1 text-[11px] sm:text-xs font-semibold tracking-wide text-emerald-300">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="truncate">Frontend Developer Intern @ Septem Systems</span>
+                <span className="truncate">Full Stack @ Aasitech • Intern @ Septem Systems</span>
               </span>
 
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[10px] sm:text-[11px] text-white/60">
@@ -84,8 +84,10 @@ export function About() {
                 <span className="font-semibold text-cyan-300">
                   MERN Stack & Frontend Developer
                 </span>{" "}
-                currently contributing to production interfaces at{" "}
-                <span className="font-semibold text-white">Septem Systems</span>.
+                currently working as a{" "}
+                <span className="font-semibold text-white">Full Stack Developer at Aasitech</span>{" "}
+                and a{" "}
+                <span className="font-semibold text-white">Frontend Developer Intern at Septem Systems</span>.
               </p>
               <p>
                 Backed by{" "}
