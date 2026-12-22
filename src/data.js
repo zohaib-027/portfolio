@@ -20,7 +20,7 @@ import {
 // Personal Info
 export const personalDetails = {
   name: "M. Zohaib Butt",
-  title: "Software Engineer | MERN Stack Developer",
+  title: "Full Stack Developer | MERN Stack Developer | Frontend Developer",
   email: "zaibi4052@gmail.com",
   phone: "+92 317 7395554",
   location: "Gujrat, Punjab, Pakistan",
@@ -44,32 +44,32 @@ export const navItems = [
 
 // Live Social Links
 export const socialLinks = [
-  { 
-    label: "GitHub", 
-    href: "https://github.com/zohaib-027", 
-    icon: Github 
+  {
+    label: "GitHub",
+    href: "https://github.com/zohaib-027",
+    icon: Github
   },
-  { 
-    label: "LinkedIn", 
-    href: "https://linkedin.com/in/zohaib-butt-9798b0375", 
-    icon: Linkedin 
+  {
+    label: "LinkedIn",
+    href: "https://linkedin.com/in/zohaib-butt-9798b0375",
+    icon: Linkedin
   },
-  { 
-    label: "Email", 
-    href: "mailto:zaibi4052@gmail.com", 
-    icon: Mail 
+  {
+    label: "Email",
+    href: "mailto:zaibi4052@gmail.com",
+    icon: Mail
   },
-  { 
-    label: "Phone", 
-    href: "tel:+923177395554", 
-    icon: Phone 
+  {
+    label: "Phone",
+    href: "tel:+923177395554",
+    icon: Phone
   }
 ];
 
 // Key Portfolio Stats
 export const stats = [
-  { label: "Full-Stack & Systems Projects", value: "4", icon: FolderGit2 },
-  { label: "Verified Certifications", value: "6", icon: Award },
+  { label: "Full-Stack & Systems Projects", value: "5", icon: FolderGit2 },
+  { label: "Verified Certifications", value: "9", icon: Award },
   { label: "Core Technical Stack", value: "12+", icon: Braces },
   { label: "Degree CGPA (BSSE)", value: "2.99", icon: GraduationCap }
 ];
@@ -88,8 +88,38 @@ export const skills = [
   { name: "MATLAB & Computer Vision", level: 80, icon: Code2, color: "from-rose-400 to-red-600" }
 ];
 
-// All Verified Certificates (Cisco + Adan Technology)
+// All Verified Certificates (HackerRank + Progree + Adan Technology + Cisco)
 export const certifications = [
+  {
+    title: "Software Engineer",
+    organization: "HackerRank",
+    description:
+      "Passed the HackerRank role certification test demonstrating strong software engineering fundamentals, problem-solving, and full-stack development capabilities.",
+    date: "21 Oct, 2026",
+    type: "Role Certification",
+    details: "Credential ID: 960EBFC72ECA",
+    color: "from-emerald-500 to-teal-700"
+  },
+  {
+    title: "Node.js (Intermediate)",
+    organization: "HackerRank",
+    description:
+      "Verified intermediate proficiency in Node.js runtime, asynchronous programming, event-driven architecture, and backend API development.",
+    date: "21 Oct, 2026",
+    type: "Skill Certification",
+    details: "Credential ID: C76EB6BEED5B",
+    color: "from-green-500 to-emerald-700"
+  },
+  {
+    title: "Full Stack Development Internship (LOR)",
+    organization: "Progree",
+    description:
+      "Awarded Letter of Recommendation for completing a 1-month Virtual Internship Program in Full Stack Development, recognized for analytical skills and team collaboration.",
+    date: "Sep – Oct 2026",
+    type: "Letter of Recommendation",
+    details: "Verification ID: PG-769 | Student ID: B7/1017",
+    color: "from-blue-600 to-indigo-800"
+  },
   {
     title: "Front End (Web Development) Workplace Training",
     organization: "Adan Technology (Pvt) Ltd",
@@ -143,37 +173,7 @@ export const certifications = [
     description: "Responsive layouts, Flexbox, CSS Grid, custom styling, transitions, and media queries.",
     type: "Cisco Certified",
     color: "from-cyan-400 to-blue-500"
-  },
-  {
-    title: "Software Engineer",
-    organization: "HackerRank",
-    description:
-      "Passed the HackerRank role certification test demonstrating strong software engineering fundamentals, problem-solving, and full-stack development capabilities.",
-    date: "21 Oct, 2026",
-    type: "Role Certification",
-    details: "Credential ID: 960EBFC72ECA",
-    color: "from-emerald-500 to-teal-700",
-  },
-  {
-    title: "Node.js (Intermediate)",
-    organization: "HackerRank",
-    description:
-      "Verified intermediate proficiency in Node.js runtime, asynchronous programming, event-driven architecture, and backend API development.",
-    date: "21 Oct, 2026",
-    type: "Skill Certification",
-    details: "Credential ID: C76EB6BEED5B",
-    color: "from-green-500 to-emerald-700",
-  },
-  {
-    title: "Full Stack Development Internship (LOR)",
-    organization: "Progree",
-    description:
-      "Awarded Letter of Recommendation for completing a 1-month Virtual Internship Program in Full Stack Development, recognized for analytical skills and team collaboration.",
-    date: "2026",
-    type: "Letter of Recommendation",
-    details: "Verification ID: PG-769 | Student ID: B7/1017",
-    color: "from-blue-600 to-indigo-800",
-  },
+  }
 ];
 
 // All Projects
@@ -186,7 +186,7 @@ export const projects = [
     gradient: "from-blue-600 to-indigo-900",
     glow: "blue",
     demoUrl: "https://settlein27.netlify.app/",
-    githubUrl: "https://github.com/Zohaib1127", // Apni actual repo link rakhein agar hai
+    githubUrl: "https://github.com/zohaib-027"
   },
   {
     title: "IshqeAura",
@@ -196,7 +196,7 @@ export const projects = [
     gradient: "from-pink-600 to-rose-900",
     glow: "pink",
     demoUrl: "https://ishqeaura.netlify.app/",
-    githubUrl: "https://github.com/Zohaib1127",
+    githubUrl: "https://github.com/zohaib-027"
   },
   {
     title: "Wahab Autos",
@@ -206,7 +206,7 @@ export const projects = [
     gradient: "from-amber-600 to-red-900",
     glow: "amber",
     demoUrl: "https://wahabauto.netlify.app/",
-    githubUrl: "https://github.com/zohaib-027",
+    githubUrl: "https://github.com/zohaib-027"
   },
   {
     title: "UI Studio — Digital Design & Web Agency",
@@ -216,7 +216,7 @@ export const projects = [
     image: "/ui-studio.jpg",
     gradient: "from-cyan-500/40 via-blue-600/30 to-indigo-900/50",
     glow: "rgba(34, 211, 238, 0.35)",
-    demoUrl: "https://uistudio1.netlify.app/",
+    demoUrl: "https://uistudio1.netlify.app/"
   },
   {
     title: "Al-Haramain Travel & Services",
@@ -226,12 +226,18 @@ export const projects = [
     image: "/al-haramain.jpg",
     gradient: "from-emerald-500/40 via-teal-600/30 to-slate-900/50",
     glow: "rgba(16, 185, 129, 0.35)",
-    demoUrl: "https://alharamain77.netlify.app/",
-  },
+    demoUrl: "https://alharamain77.netlify.app/"
+  }
 ];
 
 // Timeline
 export const timeline = [
+  {
+    year: "2026 - Present",
+    title: "Full Stack Developer",
+    subtitle: "Aasitech",
+    text: "Developing end-to-end web features using the MERN Stack (MongoDB, Express.js, React.js, Node.js), building RESTful APIs, and integrating React.js front ends with back-end services and databases."
+  },
   {
     year: "2026 - Present",
     title: "Frontend Developer Intern",
@@ -245,10 +251,10 @@ export const timeline = [
     text: "Passed HackerRank's Software Engineer Role Certification (ID: 960EBFC72ECA) and Node.js Intermediate Skill Certification (ID: C76EB6BEED5B), validating full-stack and backend API development expertise."
   },
   {
-    year: "2026",
+    year: "Sep 2026 – Oct 2026",
     title: "Full Stack Development Virtual Internship",
     subtitle: "Progree",
-    text: "Completed a 1-month virtual internship program in Full Stack Development and earned a Letter of Recommendation (ID: PG-769) for analytical problem-solving, adaptability, and team collaboration."
+    text: "Completed a 1-month virtual internship program in Full Stack Development and earned a Certificate of Completion and Letter of Recommendation (ID: PG-769) for analytical problem-solving and team collaboration."
   },
   {
     year: "Jun 2026",

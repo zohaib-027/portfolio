@@ -56,7 +56,7 @@ export function Journey() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.6, delay: index * 0.08, ease: "easeOut" }}
-                className={`relative flex flex-col pl-13 sm:pl-15 md:flex-row md:items-center md:pl-0 ${
+                className={`relative flex flex-col pl-14 sm:pl-16 md:flex-row md:items-center md:pl-0 ${
                   isEven ? "md:flex-row-reverse" : ""
                 }`}
               >
