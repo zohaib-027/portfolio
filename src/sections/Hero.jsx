@@ -199,4 +199,3 @@ export function Hero() {
     </section>
   );
 }
-```[cite: 15]
