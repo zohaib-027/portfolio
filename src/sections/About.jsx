@@ -1,16 +1,5 @@
-import { motion, useMotionValue, useMotionTemplate } from "framer-motion";
-import {
-  Sparkles,
-  Code2,
-  Cpu,
-  Globe,
-  ArrowUpRight,
-  CheckCircle2,
-  Layers,
-  Terminal,
-} from "lucide-react";
-import { Section } from "../components/Section";
-import { TiltCard } from "../components/TiltCard";
+import { motion } from "framer-motion";
+import { ArrowUpRight, CheckCircle2, Code2, Cpu, Globe } from "lucide-react";
 import { stats } from "../data";
 
 const coreHighlights = [
@@ -19,241 +8,191 @@ const coreHighlights = [
     icon: Code2,
     title: "Frontend Architecture",
     detail: "React, Tailwind CSS & Framer Motion",
-    accent: "from-cyan-400/20 to-sky-500/10",
   },
   {
     index: "02",
     icon: Cpu,
     title: "Full-Stack Systems",
     detail: "Node.js, Express, MongoDB & REST APIs",
-    accent: "from-indigo-400/20 to-blue-500/10",
   },
   {
     index: "03",
     icon: Globe,
     title: "Industry Experience",
     detail: "Full Stack @ Aasitech & Intern @ Septem Systems",
-    accent: "from-emerald-400/20 to-teal-500/10",
   },
 ];
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 22 },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] },
+  }),
+};
+
 export function About() {
-  // Interactive cursor-following spotlight for the main narrative card
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const spotlight = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, rgba(34, 211, 238, 0.12), transparent 72%)`;
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
-  };
-
   return (
-    <Section
+    <section
       id="about"
-      eyebrow="About Me"
-      title="Engineering thoughtful software with polish, performance, and purpose."
+      className="relative z-10 overflow-x-hidden bg-[#F7F6F2] px-4 py-16 text-zinc-950 sm:px-8 sm:py-24 lg:px-12"
     >
-      <div className="relative grid gap-5 sm:gap-6 lg:grid-cols-12 lg:items-stretch">
-        {/* Ambient Contained Glows */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 sm:h-80 sm:w-80 rounded-full bg-cyan-500/10 blur-[110px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-16 right-4 sm:right-10 h-64 w-64 sm:h-80 sm:w-80 rounded-full bg-indigo-500/10 blur-[110px]"
-        />
+      {/* Editorial Grid Lines */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 grid grid-cols-2 lg:grid-cols-4"
+      >
+        <div className="border-r border-zinc-950/[0.06]" />
+        <div className="border-r border-zinc-950/[0.06]" />
+        <div className="hidden border-r border-zinc-950/[0.06] lg:block" />
+        <div className="hidden lg:block" />
+      </div>
 
-        {/* Left Main Editorial Bento Card (7 Columns on Desktop) */}
+      <div className="relative z-10 mx-auto w-full max-w-[1440px]">
+        {/* Editorial Header Row (Two-Tone Video Style) */}
         <motion.div
-          onMouseMove={handleMouseMove}
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="group/card glass-panel relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-gradient-to-br from-white/[0.07] via-white/[0.025] to-slate-950/60 p-6 sm:p-8 lg:p-10 lg:col-span-7 flex flex-col justify-between shadow-[0_24px_70px_rgba(0,0,0,0.5)] backdrop-blur-2xl"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          custom={0}
+          className="mb-10 border-b border-zinc-950/10 pb-8 sm:mb-14 sm:pb-10"
         >
-          {/* Interactive Cursor Spotlight Overlay */}
-          <motion.div
-            aria-hidden="true"
-            style={{ background: spotlight }}
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/card:opacity-100"
-          />
+          <p className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.25em] text-[#E85D2A]">
+            01 / About Me
+          </p>
+          <h2 className="font-display text-4xl font-black uppercase leading-[0.98] tracking-tight text-zinc-950 sm:text-6xl lg:text-[4.5rem]">
+            MY IMPACT THROUGH{" "}
+            <span className="text-[#E85D2A]">FULL-STACK CODE</span>
+          </h2>
+        </motion.div>
 
-          {/* Top Gradient Hairline */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/60 to-transparent"
-          />
-
-          {/* Subtle Decorative Background Grid Texture */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:32px_32px]"
-          />
-
-          <div className="relative z-10">
-            {/* Status Pill & Degree Badge Row */}
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-              <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold tracking-wide text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.12)]">
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                </span>
-                <span className="truncate">
-                  Full Stack @ Aasitech • Intern @ Septem Systems
-                </span>
-              </span>
-
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 font-mono text-[10px] sm:text-[11px] text-white/70">
-                <Sparkles size={12} className="text-cyan-300 shrink-0" />
-                BS Software Engineering
-              </span>
-            </div>
-
-            {/* Editorial Headline */}
-            <h3 className="font-display text-2xl sm:text-3xl lg:text-[2rem] font-extrabold leading-tight tracking-tight text-white">
-              Bridging clean UI/UX craftsmanship with{" "}
-              <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-400 bg-clip-text text-transparent">
-                scalable MERN architecture.
-              </span>
-            </h3>
-
-            {/* Executive Narrative Copy */}
-            <div className="mt-5 space-y-4 text-sm sm:text-base lg:text-[16.5px] leading-relaxed sm:leading-7 lg:leading-8 text-white/[0.74]">
-              <p>
-                I am a{" "}
-                <span className="font-semibold text-white">
-                  Software Engineering Graduate
-                </span>{" "}
-                from the University of Gujrat and a dedicated{" "}
-                <span className="font-semibold text-cyan-300">
-                  MERN Stack &amp; Frontend Developer
-                </span>{" "}
-                currently working as a{" "}
-                <span className="font-semibold text-white">
-                  Full Stack Developer at Aasitech
-                </span>{" "}
-                and a{" "}
-                <span className="font-semibold text-white">
-                  Frontend Developer Intern at Septem Systems
-                </span>
-                .
-              </p>
-              <p>
-                Backed by{" "}
-                <span className="font-medium text-white/95">
-                  HackerRank certifications in Software Engineering &amp; Node.js
-                </span>
-                , full-stack internship experience at Progree, and Cisco training
-                in C++ and modern JavaScript, I turn complex business workflows
-                into fast, intuitive, and maintainable web applications.
-              </p>
-            </div>
-
-            {/* Subtle Stack / Philosophy Strip */}
-            <div className="mt-6 flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-mono text-white/55">
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-black/30 px-2.5 py-1">
-                <Terminal size={12} className="text-cyan-300" />
-                Clean Code
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-black/30 px-2.5 py-1">
-                <Layers size={12} className="text-indigo-300" />
-                RESTful APIs
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-black/30 px-2.5 py-1">
-                <Sparkles size={12} className="text-emerald-300" />
-                Responsive UI
-              </span>
-            </div>
-          </div>
-
-          {/* Bottom Numbered Pillar Cards */}
-          <div className="relative z-10 mt-7 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-white/10 pt-6">
-            {coreHighlights.map(({ index, icon: HighlightIcon, title, detail, accent }) => (
-              <div
-                key={title}
-                className="group/pillar relative overflow-hidden rounded-2xl border border-white/[0.08] bg-black/30 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-300/35 hover:bg-white/[0.04]"
-              >
-                {/* Hover Top Accent Glow */}
+        {/* Main Responsive Grid */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+          {/* Left Column: Portrait + Editorial Narrative (7 Columns) */}
+          <div className="flex flex-col gap-6 lg:col-span-7">
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.1 }}
+              custom={0.08}
+              className="grid grid-cols-1 gap-6 rounded-[2rem] border border-zinc-950/10 bg-white p-6 shadow-[0_18px_45px_rgba(24,24,27,0.06)] sm:grid-cols-12 sm:items-center sm:p-8"
+            >
+              {/* Compact Portrait Thumbnail */}
+              <div className="relative mx-auto w-full max-w-[200px] sm:col-span-4 sm:max-w-none">
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${accent} opacity-0 transition-opacity duration-300 group-hover/pillar:opacity-100`}
+                  className="absolute -bottom-2 -right-2 h-full w-full rounded-2xl bg-[#E85D2A]"
                 />
+                <div className="relative aspect-[4/4.6] w-full overflow-hidden rounded-2xl border border-zinc-950/10 bg-zinc-100">
+                  <img
+                    src="/profile.png"
+                    alt="M. Zohaib Butt"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              </div>
 
-                <div className="relative z-10">
-                  <div className="mb-2.5 flex items-center justify-between">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-400/10 text-cyan-300">
-                      <HighlightIcon size={15} />
+              {/* Bio Copy */}
+              <div className="sm:col-span-8">
+                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#E85D2A]/25 bg-[#E85D2A]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#C84A1B]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#E85D2A]" />
+                  BS Software Engineering
+                </div>
+
+                <h3 className="font-display text-2xl font-extrabold leading-tight text-zinc-950 sm:text-3xl">
+                  Bridging clean UI/UX with{" "}
+                  <span className="text-[#E85D2A]">scalable MERN systems.</span>
+                </h3>
+
+                <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base">
+                  I&apos;m a{" "}
+                  <span className="font-semibold text-zinc-950">
+                    Software Engineering graduate
+                  </span>{" "}
+                  from the University of Gujrat, currently working as a{" "}
+                  <span className="font-semibold text-zinc-950">
+                    Full Stack Developer at Aasitech
+                  </span>{" "}
+                  and{" "}
+                  <span className="font-semibold text-zinc-950">
+                    Frontend Developer Intern at Septem Systems
+                  </span>
+                  . Backed by HackerRank certifications in Software Engineering
+                  &amp; Node.js, I turn complex workflows into fast, reliable
+                  web applications.
+                </p>
+              </div>
+            </motion.div>
+
+            {/* 3 Numbered Core Pillars */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {coreHighlights.map(({ index, icon: Icon, title, detail }, i) => (
+                <motion.div
+                  key={title}
+                  variants={fadeUp}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.1 }}
+                  custom={0.14 + i * 0.06}
+                  className="group rounded-2xl border border-zinc-950/10 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#E85D2A] hover:shadow-[0_14px_30px_rgba(232,93,42,0.12)]"
+                >
+                  <div className="mb-4 flex items-center justify-between">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E85D2A]/10 text-[#E85D2A] transition-colors group-hover:bg-[#E85D2A] group-hover:text-white">
+                      <Icon size={18} />
                     </div>
-                    <span className="font-mono text-[10px] font-bold tracking-widest text-white/30 group-hover/pillar:text-cyan-300/80 transition-colors">
+                    <span className="font-mono text-xs font-bold tracking-widest text-zinc-400 group-hover:text-[#E85D2A]">
                       {index}
                     </span>
                   </div>
-
-                  <p className="text-xs font-bold tracking-wide text-white">
+                  <p className="font-display text-sm font-bold text-zinc-950">
                     {title}
                   </p>
-                  <p className="mt-1 text-[11px] leading-4 text-white/60">
+                  <p className="mt-1 text-xs leading-relaxed text-zinc-600">
                     {detail}
                   </p>
-                </div>
-              </div>
-            ))}
+                </motion.div>
+              ))}
+            </div>
           </div>
-        </motion.div>
 
-        {/* Right Metric Cards Stack (5 Columns on Desktop) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 gap-4 sm:gap-5">
-          {stats.map(({ label, value, icon: Icon }, index) => (
-            <motion.div
-              key={label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.55, delay: index * 0.08, ease: "easeOut" }}
-              className="h-full"
-            >
-              <TiltCard className="group relative flex h-full items-center justify-between gap-4 overflow-hidden rounded-[1.5rem] border border-white/10 bg-gradient-to-br from-white/[0.07] via-white/[0.02] to-slate-950/60 p-5 sm:p-6 transition-all duration-300 hover:border-cyan-300/40 hover:shadow-[0_16px_45px_rgba(0,0,0,0.5)]">
-                {/* Hover Top Highlight Line */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                />
-
-                {/* Hover Radial Sheen */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.16),transparent_65%)]"
-                />
-
-                <div className="relative z-10 flex min-w-0 items-center gap-4 sm:gap-5">
-                  <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl border border-cyan-300/25 bg-cyan-400/10 text-cyan-200 shadow-[0_0_24px_rgba(34,211,238,0.2)] transition-all duration-300 group-hover:scale-105 group-hover:border-cyan-300/50 group-hover:bg-cyan-400/20">
-                    <Icon size={22} className="sm:w-6 sm:h-6" />
+          {/* Right Column: Clean Editorial Stat Cards (5 Columns) */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+            {stats.map(({ label, value, icon: Icon }, index) => (
+              <motion.div
+                key={label}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.1 }}
+                custom={0.1 + index * 0.07}
+                className="group flex items-center justify-between gap-4 rounded-2xl border border-zinc-950/10 bg-white p-5 shadow-[0_12px_30px_rgba(24,24,27,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E85D2A] hover:shadow-[0_16px_38px_rgba(232,93,42,0.14)] sm:p-6"
+              >
+                <div className="flex min-w-0 items-center gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-zinc-950 text-white transition-colors duration-300 group-hover:bg-[#E85D2A] sm:h-14 sm:w-14">
+                    <Icon size={22} />
                   </div>
-
                   <div className="min-w-0">
-                    <p className="font-display text-3xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white group-hover:text-cyan-100 transition-colors">
+                    <p className="font-display text-3xl font-black tracking-tight text-zinc-950 sm:text-4xl">
                       {value}
                     </p>
-                    <p className="mt-1 flex items-center gap-1.5 text-xs sm:text-sm font-medium text-white/[0.65]">
-                      <CheckCircle2 size={13} className="text-cyan-400/90 shrink-0" />
-                      <span className="break-words leading-snug">{label}</span>
+                    <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-zinc-600 sm:text-sm">
+                      <CheckCircle2 size={14} className="shrink-0 text-[#E85D2A]" />
+                      <span className="break-words">{label}</span>
                     </p>
                   </div>
                 </div>
 
-                {/* Decorative Corner Arrow Badge */}
-                <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/40 transition-all duration-300 group-hover:border-cyan-300/40 group-hover:bg-cyan-400/10 group-hover:text-cyan-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-950/10 bg-[#F7F6F2] text-zinc-500 transition-all duration-300 group-hover:border-[#E85D2A] group-hover:bg-[#E85D2A] group-hover:text-white">
                   <ArrowUpRight size={15} />
                 </div>
-              </TiltCard>
-            </motion.div>
-          ))}
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }
