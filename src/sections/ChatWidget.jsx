@@ -81,7 +81,7 @@ export default function ChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 font-sans">
+    <div className="fixed bottom-16 right-5 z-[999] font-sans">
       {/* Chat Window */}
       {open && (
         <div className="mb-3 w-[340px] sm:w-[380px] rounded-2xl bg-zinc-950/95 backdrop-blur-xl border border-zinc-800 shadow-[0_20px_50px_rgba(0,0,0,0.65)] overflow-hidden flex flex-col">
