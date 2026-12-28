@@ -16,7 +16,7 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState([
     {
       sender: "bot",
-      text: "Salam! Main M. Zohaib Butt ka custom Python AI Agent hun. Aap mere projects, skills, experience, ya hiring ke bare me pooch sakte hain.",
+      text: "Hello! I'm M. Zohaib Butt's custom Python AI agent. Feel free to ask me about his projects, skills, experience, certifications, or contact details.",
       time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     },
   ]);
@@ -66,7 +66,7 @@ export default function ChatWidget() {
         ...prev,
         {
           sender: "bot",
-          text: "Server abhi wake up ho raha hai (Render free tier). Please 15–20 seconds baad dobara try karein!",
+          text: "The server is waking up (Render free tier). Please try again in 15–20 seconds!",
           time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         },
       ]);
@@ -81,7 +81,7 @@ export default function ChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 font-sans">
+    <div className="fixed bottom-5 right-5 z-[999] font-sans">
       {/* Chat Window */}
       {open && (
         <div className="mb-3 w-[340px] sm:w-[380px] rounded-2xl bg-zinc-950/95 backdrop-blur-xl border border-zinc-800 shadow-[0_20px_50px_rgba(0,0,0,0.65)] overflow-hidden flex flex-col">
@@ -193,25 +193,38 @@ export default function ChatWidget() {
         </div>
       )}
 
-      {/* Floating Toggle Button */}
+      {/* Floating AI Agent Icon Button */}
       <button
         onClick={() => setOpen((prev) => !prev)}
         aria-label="Toggle AI Chat"
-        className="ml-auto group flex items-center gap-2.5 pl-4 pr-5 py-3 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-[0_10px_30px_rgba(37,99,235,0.45)] border border-white/10 transition-all duration-200 hover:scale-[1.03] active:scale-95"
+        className="ml-auto relative group flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-[0_10px_30px_rgba(37,99,235,0.5)] border border-white/15 transition-all duration-200 hover:scale-105 active:scale-95"
       >
         {open ? (
-          <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         ) : (
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
-          </span>
+          <>
+            {/* AI Robot / Agent Icon */}
+            <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v3m-6 6H4m16 0h-2M7 8h10a2 2 0 012 2v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7a2 2 0 012-2z" />
+              <circle cx="9.5" cy="13.5" r="1" fill="currentColor" />
+              <circle cx="14.5" cy="13.5" r="1" fill="currentColor" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9.5 16.5h5" />
+            </svg>
+
+            {/* Online Green Dot */}
+            <span className="absolute top-0.5 right-0.5 flex h-3.5 w-3.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
+              <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-400 border-2 border-zinc-950" />
+            </span>
+
+            {/* Hover Tooltip */}
+            <span className="pointer-events-none absolute right-16 whitespace-nowrap rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white border border-zinc-700 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 shadow-lg">
+              Ask Zohaib AI
+            </span>
+          </>
         )}
-        <span className="text-sm font-semibold tracking-wide">
-          {open ? "Close" : "Ask Zohaib AI"}
-        </span>
       </button>
     </div>
   );
