@@ -1,18 +1,13 @@
 import { useState } from "react";
 import {
+  ArrowUpRight,
   Download,
-  Eye,
   Mail,
-  Sparkles,
-  Terminal,
-  ShieldCheck,
-  Briefcase,
-  Copy,
   Check,
-  ArrowDown,
+  Copy,
+  Sparkles,
 } from "lucide-react";
 import { motion, useMotionValue, useMotionTemplate } from "framer-motion";
-import { FloatingDeveloperScene } from "../components/FloatingDeveloperScene";
 import { TypingText } from "../components/TypingText";
 import { personalDetails, socialLinks } from "../data";
 
@@ -23,33 +18,22 @@ const words = [
   "React & Node.js Architect",
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.05,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 22 },
-  visible: {
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: (delay = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
-  },
+    transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
+  }),
 };
 
 export function Hero() {
   const [copied, setCopied] = useState(false);
 
-  // Interactive cursor-following spotlight across Hero section
+  // Subtle interactive cursor spotlight
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  const spotlight = useMotionTemplate`radial-gradient(520px circle at ${mouseX}px ${mouseY}px, rgba(34, 211, 238, 0.09), transparent 72%)`;
+  const spotlight = useMotionTemplate`radial-gradient(600px circle at ${mouseX}px ${mouseY}px, rgba(34, 211, 238, 0.08), transparent 72%)`;
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -60,13 +44,13 @@ export function Hero() {
   const handleCopyEmail = async (e) => {
     e.preventDefault();
     e.stopPropagation();
-    if (!personalDetails.email) return;
+    if (!personalDetails?.email) return;
     try {
       await navigator.clipboard.writeText(personalDetails.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Clipboard fallback ignored silently
+      // Fallback ignored silently
     }
   };
 
@@ -74,7 +58,7 @@ export function Hero() {
     <section
       id="home"
       onMouseMove={handleMouseMove}
-      className="group/hero relative z-10 flex min-h-screen items-center overflow-hidden px-4 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32 lg:px-10"
+      className="group/hero relative z-10 flex min-h-screen flex-col justify-between overflow-hidden px-4 pb-8 pt-24 sm:px-8 sm:pb-10 sm:pt-28 lg:px-12"
     >
       {/* Interactive Cursor Spotlight */}
       <motion.div
@@ -83,260 +67,224 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/hero:opacity-100"
       />
 
-      {/* Subtle Masked Blueprint Grid Texture */}
+      {/* Full-Screen Editorial Grid Lines (Video Style) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:42px_42px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_55%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 grid grid-cols-2 lg:grid-cols-4"
+      >
+        <div className="border-r border-white/[0.06]" />
+        <div className="border-r border-white/[0.06]" />
+        <div className="hidden border-r border-white/[0.06] lg:block" />
+        <div className="hidden lg:block" />
+      </div>
+
+      {/* Ambient Neon Radial Glows (Old Midnight Theme) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/12 blur-[140px] sm:h-[560px] sm:w-[560px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-16 h-80 w-80 rounded-full bg-indigo-500/12 blur-[130px]"
       />
 
-      {/* Ambient Radial Lighting */}
+      {/* Giant Background Watermark Text */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-20 h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-cyan-500/12 blur-[125px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-10 h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-indigo-500/12 blur-[125px]"
-      />
+        className="pointer-events-none absolute inset-x-0 top-[24%] sm:top-[20%] lg:top-[16%] z-0 select-none overflow-hidden text-center"
+      >
+        <span className="block font-display text-[22vw] font-black uppercase leading-none tracking-[-0.04em] text-white/[0.035] sm:text-[19vw]">
+          ZOHAIB
+        </span>
+      </div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-        {/* Left Column: Executive Identity, Bio, CTAs & Social Hub (7 Columns) */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="min-w-0 lg:col-span-7"
-        >
-          {/* Top Status & Current Role Pill */}
+      {/* Center Cut-Out Portrait Photo */}
+      <motion.div
+        initial={{ opacity: 0, y: 40, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none relative z-10 mx-auto mt-4 flex h-[320px] w-[260px] items-end justify-center sm:h-[400px] sm:w-[340px] lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:h-[82vh] lg:w-[46vw] lg:max-w-[600px] lg:-translate-x-1/2"
+      >
+        <img
+          src="/profile.png"
+          alt="M. Zohaib Butt"
+          className="h-full w-full object-contain object-bottom drop-shadow-[0_0_45px_rgba(34,211,238,0.22)] [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]"
+        />
+      </motion.div>
+
+      {/* Main Content Layer (Top Row: Left Intro + Right Floating Cards) */}
+      <div className="relative z-20 mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:items-center">
+        {/* Left Side: Status, Bio, Actions */}
+        <div className="flex flex-col items-start lg:col-span-4">
           <motion.div
-            variants={itemVariants}
-            className="mb-6 flex flex-wrap items-center gap-2.5"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={0.05}
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1.5 text-xs font-medium text-emerald-200 backdrop-blur-xl"
           >
-            <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-emerald-200 shadow-[0_0_20px_rgba(16,185,129,0.12)] backdrop-blur-xl">
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]" />
-              </span>
-              <span className="truncate">
-                Full Stack @ Aasitech • Intern @ Septem Systems
-              </span>
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-
-            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-cyan-300/25 bg-cyan-400/[0.08] px-3.5 py-1.5 text-xs font-medium text-cyan-200 backdrop-blur-xl">
-              <Sparkles size={13} className="text-cyan-300" />
-              Open to Full-Time &amp; Remote
-            </span>
+            <span>Open to Full-Time &amp; Remote</span>
           </motion.div>
 
-          {/* Avatar & Editorial Welcome Row */}
-          <motion.div
-            variants={itemVariants}
-            className="mb-6 flex items-center gap-4 sm:gap-5"
-          >
-            {/* Avatar Frame with Concentric Glow Ring */}
-            <div className="group/avatar relative h-20 w-20 sm:h-24 sm:w-24 shrink-0">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-1 rounded-full bg-gradient-to-tr from-cyan-400 via-blue-500 to-indigo-500 opacity-70 blur-sm transition-opacity duration-500 group-hover/avatar:opacity-100"
-              />
-              <div className="relative h-full w-full overflow-hidden rounded-full border-2 border-cyan-300/85 bg-slate-950 shadow-[0_0_28px_rgba(34,211,238,0.35)]">
-                <img
-                  src="/profile.png"
-                  alt="M. Zohaib Butt"
-                  className="absolute inset-0 block h-full w-full rounded-full object-cover object-top transform-gpu transition-transform duration-500 group-hover/avatar:scale-105"
-                  style={{
-                    imageRendering: "crisp-edges",
-                    WebkitBackfaceVisibility: "hidden",
-                  }}
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                    if (e.currentTarget.nextSibling) {
-                      e.currentTarget.nextSibling.style.display = "flex";
-                    }
-                  }}
-                />
-                {/* Fallback Monogram Badge */}
-                <span className="hidden h-full w-full items-center justify-center bg-gradient-to-br from-cyan-400 via-blue-600 to-indigo-700 font-display text-xl sm:text-2xl font-bold text-white">
-                  ZB
-                </span>
-              </div>
-            </div>
-
-            {/* Greeting Subtitle */}
-            <div className="min-w-0">
-              <p className="font-display text-sm sm:text-lg font-semibold uppercase tracking-[0.22em] text-cyan-300">
-                Welcome to my
-              </p>
-              <p className="mt-1 text-xs sm:text-sm font-medium uppercase tracking-[0.16em] text-white/55">
-                Digital Portfolio &amp; Engineering Showcase
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Main Name Heading */}
-          <motion.h1
-            variants={itemVariants}
-            className="font-display text-4xl sm:text-6xl lg:text-[4.25rem] xl:text-[5rem] font-extrabold leading-[1.02] tracking-tight text-white"
-          >
-            M. Zohaib{" "}
-            <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-400 bg-clip-text text-transparent">
-              Butt
-            </span>
-          </motion.h1>
-
-          {/* Role Headline */}
           <motion.p
-            variants={itemVariants}
-            className="mt-4 sm:mt-5 max-w-2xl text-lg sm:text-2xl font-semibold text-white/90"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={0.12}
+            className="max-w-sm text-sm leading-relaxed text-white/75 sm:text-base"
           >
-            Software Engineer &amp; Full-Stack MERN Developer
-          </motion.p>
-
-          {/* Dynamic Typing Sub-heading */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-3.5 sm:mt-4 max-w-2xl text-sm sm:text-lg leading-relaxed text-white/[0.7]"
-          >
-            Building responsive web applications, secure REST APIs, and scalable
-            software systems as a{" "}
+            Software Engineer &amp;{" "}
             <span className="font-semibold text-cyan-300">
               <TypingText words={words} />
-            </span>
-            .
-          </motion.div>
+            </span>{" "}
+            crafting responsive web apps, secure REST APIs, and scalable digital
+            products from Gujrat, Pakistan.
+          </motion.p>
 
-          {/* Primary & Secondary CTA Buttons */}
+          {/* Compact CTA Buttons */}
           <motion.div
-            variants={itemVariants}
-            className="mt-7 sm:mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-4"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={0.2}
+            className="mt-6 flex flex-wrap items-center gap-3"
           >
             <a
               href="/resume.pdf"
               download="M_Zohaib_Butt_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="group/btn relative overflow-hidden neon-button inline-flex w-full sm:w-auto items-center justify-center gap-2.5 px-7 py-3.5 font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_28px_rgba(34,211,238,0.4)]"
+              className="group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-cyan-400 to-indigo-600 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
             >
-              {/* Diagonal Sheen Sweep */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover/btn:translate-x-full"
+              <Download size={14} />
+              <span>Resume</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-white/85 backdrop-blur-md transition-all duration-300 hover:border-cyan-300/45 hover:bg-cyan-400/10 hover:text-cyan-200"
+            >
+              {copied ? (
+                <>
+                  <Check size={14} className="text-emerald-400" />
+                  <span>Copied!</span>
+                </>
+              ) : (
+                <>
+                  <Copy size={14} className="text-cyan-300" />
+                  <span>{personalDetails.email}</span>
+                </>
+              )}
+            </button>
+          </motion.div>
+        </div>
+
+        {/* Center Spacer for Desktop Portrait */}
+        <div className="hidden lg:col-span-4 lg:block" />
+
+        {/* Right Side: Two Floating Editorial Cards (Video Style) */}
+        <div className="flex flex-col gap-4 sm:flex-row lg:col-span-4 lg:flex-col lg:items-end">
+          {/* Card 1: Featured Project Card */}
+          <motion.a
+            href="#projects"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={0.25}
+            className="group relative w-full max-w-[300px] overflow-hidden rounded-2xl border border-white/15 bg-slate-950/70 p-4 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/50"
+          >
+            <div className="mb-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">
+              <span className="flex items-center gap-1.5 text-cyan-300">
+                <Sparkles size={11} />
+                Featured Work
+              </span>
+              <ArrowUpRight
+                size={15}
+                className="text-white/60 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-300"
               />
-              <Download size={18} className="relative" />
-              <span className="relative">Download Resume</span>
-            </a>
+            </div>
 
-            <a
-              href="#projects"
-              className="secondary-button inline-flex w-full sm:w-auto items-center justify-center gap-2.5 px-7 py-3.5 font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-300/45 hover:bg-cyan-400/10"
-            >
-              <Eye size={18} />
-              <span>View Projects</span>
-            </a>
-          </motion.div>
+            <div className="rounded-xl border border-white/10 bg-gradient-to-br from-cyan-500/20 via-blue-600/15 to-indigo-700/25 p-4">
+              <p className="font-display text-lg font-bold text-white">
+                SettleIn Platform
+              </p>
+              <p className="mt-1 text-xs text-white/65">
+                MERN Stack • JWT Auth • REST APIs
+              </p>
+            </div>
+          </motion.a>
 
-          {/* Social Links & Direct Email Copy Pill */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3"
+          {/* Card 2: Let's Talk CTA Card */}
+          <motion.a
+            href="#contact"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={0.33}
+            className="group flex w-full max-w-[300px] items-center justify-between rounded-2xl border border-cyan-400/30 bg-gradient-to-r from-cyan-500/15 to-indigo-600/20 p-4 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/60"
           >
-            {socialLinks.map(({ label, href, icon: Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={label}
-                title={label}
-                className="icon-button flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-300/50 hover:bg-cyan-400/15 hover:text-cyan-200 hover:shadow-[0_0_18px_rgba(34,211,238,0.2)]"
-              >
-                <Icon size={18} />
-              </a>
-            ))}
-
-            <div className="mx-1 hidden h-6 w-px bg-white/15 sm:block" />
-
-            <div className="inline-flex max-w-full items-center gap-1 rounded-xl border border-white/10 bg-black/40 p-1 backdrop-blur-md transition-all duration-300 hover:border-cyan-300/40">
-              <a
-                href={`mailto:${personalDetails.email}`}
-                className="inline-flex min-w-0 items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-white/80 transition-colors hover:text-cyan-200"
-              >
-                <Mail size={14} className="shrink-0 text-cyan-300" />
-                <span className="truncate">{personalDetails.email}</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                title="Copy email address"
-                aria-label="Copy email address"
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-white/50 transition-colors hover:border-cyan-300/40 hover:text-cyan-200"
-              >
-                {copied ? (
-                  <Check size={13} className="text-emerald-400" />
-                ) : (
-                  <Copy size={13} />
-                )}
-              </button>
-            </div>
-          </motion.div>
-
-          {/* Bottom Credential Proof Strip */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-8 grid grid-cols-1 gap-2.5 border-t border-white/10 pt-6 sm:grid-cols-3 sm:gap-3"
-          >
-            <div className="group flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-2.5 transition-all duration-300 hover:border-cyan-300/35 hover:bg-white/[0.05]">
-              <Briefcase size={15} className="shrink-0 text-cyan-300" />
-              <span className="truncate text-xs font-medium text-white/80">
-                Aasitech &amp; Septem Systems
-              </span>
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-300">
+                Have a project?
+              </p>
+              <p className="mt-0.5 font-display text-lg font-bold text-white">
+                Let&apos;s Talk
+              </p>
             </div>
 
-            <div className="group flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-2.5 transition-all duration-300 hover:border-emerald-400/35 hover:bg-white/[0.05]">
-              <ShieldCheck size={15} className="shrink-0 text-emerald-300" />
-              <span className="truncate text-xs font-medium text-white/80">
-                HackerRank Certified
-              </span>
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-600 text-slate-950 transition-transform duration-300 group-hover:rotate-12">
+              <Mail size={18} />
             </div>
-
-            <div className="group flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-2.5 transition-all duration-300 hover:border-indigo-400/35 hover:bg-white/[0.05]">
-              <Terminal size={15} className="shrink-0 text-indigo-300" />
-              <span className="truncate text-xs font-medium text-white/80">
-                MERN &amp; REST APIs
-              </span>
-            </div>
-          </motion.div>
-        </motion.div>
-
-        {/* Right Column: Interactive 3D Developer Scene (5 Columns) */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.92, y: 24 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.95, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto w-full max-w-md sm:max-w-lg lg:col-span-5 lg:max-w-none"
-        >
-          <FloatingDeveloperScene />
-        </motion.div>
+          </motion.a>
+        </div>
       </div>
 
-      {/* Subtle Scroll Cue Indicator (Desktop) */}
-      <motion.a
-        href="#about"
-        aria-label="Scroll to About section"
-        initial={{ opacity: 0, y: -6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.1, duration: 0.6 }}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.25em] text-white/40 transition-colors hover:text-cyan-300 lg:flex"
-      >
-        <span>Scroll</span>
-        <motion.span
-          animate={{ y: [0, 5, 0] }}
-          transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+      {/* Bottom Editorial Row: Huge ©2026 ZOHAIB + Social Links */}
+      <div className="relative z-20 mx-auto mt-10 flex w-full max-w-[1440px] flex-col items-start justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-end lg:mt-0">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          custom={0.38}
         >
-          <ArrowDown size={14} className="text-cyan-300/80" />
-        </motion.span>
-      </motion.a>
+          <p className="text-[10px] font-mono uppercase tracking-[0.28em] text-cyan-300/80">
+            Full-Stack Engineer @ Aasitech &amp; Septem Systems
+          </p>
+          <h1 className="mt-1 font-display text-5xl font-black uppercase leading-[0.9] tracking-tight text-white sm:text-7xl lg:text-[5.5rem] xl:text-[6.8rem]">
+            ©2026{" "}
+            <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-400 bg-clip-text text-transparent">
+              ZOHAIB
+            </span>
+          </h1>
+        </motion.div>
+
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          custom={0.44}
+          className="flex items-center gap-2.5 pb-1"
+        >
+          {socialLinks.map(({ label, href, icon: Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={label}
+              title={label}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/75 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-300/50 hover:bg-cyan-400/15 hover:text-cyan-200"
+            >
+              <Icon size={17} />
+            </a>
+          ))}
+        </motion.div>
+      </div>
     </section>
   );
 }
