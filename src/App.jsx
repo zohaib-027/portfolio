@@ -10,6 +10,7 @@ import { Hero } from "./sections/Hero";
 import { Journey } from "./sections/Journey";
 import { Projects } from "./sections/Projects";
 import { Skills } from "./sections/Skills";
+import ChatWidget from "./sections/ChatWidget";
 import { useMousePosition } from "./hooks/useMousePosition";
 
 function Loader({ onComplete }) {
@@ -130,6 +131,8 @@ export default function App() {
       </motion.main>
 
       <Footer />
+
+      {!loading && <ChatWidget />}
     </div>
   );
 }
