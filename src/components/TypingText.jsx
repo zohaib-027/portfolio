@@ -56,18 +56,15 @@ export function TypingText({
 
   return (
     <span className="inline-flex max-w-full flex-wrap items-center align-baseline">
-      {/* Frosted Glass Inline Pill Badge */}
-      <span className="relative inline-flex items-center rounded-lg border border-cyan-300/25 bg-cyan-400/[0.08] px-2.5 py-0.5 font-mono text-[0.92em] font-semibold tracking-tight text-cyan-200 shadow-[0_0_20px_rgba(34,211,238,0.14)] backdrop-blur-md">
-        {/* Subtle Gradient Text */}
-        <span className="bg-gradient-to-r from-cyan-200 via-sky-200 to-indigo-200 bg-clip-text text-transparent">
-          {displayedText}
-        </span>
+      {/* Minimal Editorial Inline Pill */}
+      <span className="relative inline-flex max-w-full items-center rounded-lg border border-[#E85D2A]/25 bg-[#E85D2A]/10 px-2.5 py-0.5 font-mono text-[0.9em] font-bold tracking-tight text-[#C84A1B]">
+        <span className="break-words">{displayedText}</span>
 
-        {/* Glowing Precision Caret */}
+        {/* Crisp Editorial Orange Caret */}
         {!prefersReducedMotion && (
           <span
             aria-hidden="true"
-            className="ml-1 inline-block h-[1.1em] w-[2px] shrink-0 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(34,211,238,0.95)] animate-pulse"
+            className="ml-1 inline-block h-[1.05em] w-[2px] shrink-0 rounded-full bg-[#E85D2A] animate-pulse"
           />
         )}
       </span>

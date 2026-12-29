@@ -4,8 +4,6 @@ import {
   motion,
   useScroll,
   useSpring,
-  useMotionValue,
-  useMotionTemplate,
 } from "framer-motion";
 import { useState, useEffect } from "react";
 import { navItems } from "../data";
@@ -17,7 +15,6 @@ const sectionIds = navItems.map((item) => item.href.replace("#", ""));
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [hoveredId, setHoveredId] = useState(null);
   const active = useActiveSection(sectionIds);
 
   // Smooth Scroll Progress Bar
@@ -28,20 +25,9 @@ export function Navbar() {
     restDelta: 0.001,
   });
 
-  // Mouse-following spotlight effect on desktop navbar
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const spotlightBackground = useMotionTemplate`radial-gradient(280px circle at ${mouseX}px ${mouseY}px, rgba(34, 211, 238, 0.14), transparent 75%)`;
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
-  };
-
-  // Elevate glass depth & border glow on scroll
+  // Subtle border & shadow elevation on scroll
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -71,132 +57,96 @@ export function Navbar() {
   return (
     <>
       <motion.header
-        initial={{ y: -80, opacity: 0 }}
+        initial={{ y: -60, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed inset-x-0 top-0 z-50 px-3.5 pt-3.5 sm:px-6 sm:pt-4"
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4"
       >
         <nav
-          onMouseMove={handleMouseMove}
-          className={`group/nav relative mx-auto flex max-w-7xl items-center justify-between overflow-hidden rounded-full border transition-all duration-500 px-3.5 py-2 sm:px-5 sm:py-2.5 ${
+          className={`relative mx-auto flex max-w-[1320px] items-center justify-between overflow-hidden rounded-full border transition-all duration-300 px-3.5 py-2 sm:px-5 ${
             scrolled
-              ? "border-cyan-300/25 bg-slate-950/80 shadow-[0_16px_50px_rgba(0,0,0,0.75)] backdrop-blur-2xl"
-              : "border-white/12 bg-slate-950/45 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+              ? "border-zinc-950/15 bg-white/95 shadow-[0_10px_30px_rgba(24,24,27,0.08)] backdrop-blur-md"
+              : "border-zinc-950/10 bg-[#F7F6F2]/85 shadow-sm backdrop-blur-md"
           }`}
         >
-          {/* Interactive Cursor Spotlight Glow (Desktop) */}
-          <motion.div
-            aria-hidden="true"
-            style={{ background: spotlightBackground }}
-            className="pointer-events-none absolute inset-0 hidden opacity-0 transition-opacity duration-500 group-hover/nav:opacity-100 lg:block"
-          />
-
-          {/* Top Subtle Glass Highlight Line */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/60 to-transparent"
-          />
-
-          {/* Bottom Live Scroll Progress Beam */}
+          {/* Bottom Live Orange Scroll Progress Line */}
           <motion.div
             aria-hidden="true"
             style={{ scaleX: smoothProgress }}
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-500 shadow-[0_0_12px_rgba(34,211,238,0.85)]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-[#E85D2A]"
           />
 
-          {/* Brand Identity & Live Availability Dot */}
+          {/* Brand Identity */}
           <a
             href="#home"
             onClick={() => setOpen(false)}
-            className="group relative z-10 flex min-w-0 items-center gap-3"
+            className="group relative z-10 flex min-w-0 items-center gap-2.5"
           >
-            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cyan-300/50 bg-gradient-to-br from-cyan-400 via-blue-600 to-indigo-600 font-display text-sm font-extrabold text-white shadow-[0_0_24px_rgba(34,211,238,0.35)] transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_0_28px_rgba(34,211,238,0.6)]">
+            <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-950 font-display text-xs font-black text-white transition-colors duration-300 group-hover:bg-[#E85D2A]">
               ZB
               <span
                 title="Available for Opportunities"
-                className="absolute -bottom-0.5 -right-0.5 flex h-3 w-3"
+                className="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5"
               >
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-slate-950 bg-emerald-400" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E85D2A] opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full border-2 border-white bg-[#E85D2A]" />
               </span>
             </div>
 
             <div className="min-w-0">
-              <span className="block truncate font-display text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-white transition-colors group-hover:text-cyan-200">
+              <span className="block truncate font-display text-xs font-black uppercase tracking-[0.18em] text-zinc-950 transition-colors group-hover:text-[#E85D2A] sm:text-sm">
                 Zohaib Butt
               </span>
-              <span className="hidden xl:flex items-center gap-1.5 text-[10px] font-medium tracking-wider text-white/50">
-                <span className="h-1 w-1 rounded-full bg-cyan-400/80" />
+              <span className="hidden items-center gap-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-wider text-zinc-500 xl:flex">
+                <span className="h-1 w-1 rounded-full bg-[#E85D2A]" />
                 Full-Stack Engineer
               </span>
             </div>
           </a>
 
-          {/* Desktop Floating Pill Navigation with Sliding Active & Hover Pills */}
-          <div
-            onMouseLeave={() => setHoveredId(null)}
-            className="relative z-10 hidden items-center gap-0.5 rounded-full border border-white/[0.08] bg-white/[0.03] p-1 backdrop-blur-md lg:flex"
-          >
+          {/* Desktop Editorial Pill Navigation */}
+          <div className="relative z-10 hidden items-center gap-1 rounded-full border border-zinc-950/10 bg-white p-1 shadow-sm lg:flex">
             {navItems.map((item) => {
               const id = item.href.replace("#", "");
               const isActive = active === id;
-              const isHovered = hoveredId === id;
 
               return (
                 <a
                   key={item.href}
                   href={item.href}
-                  onMouseEnter={() => setHoveredId(id)}
-                  className={`relative rounded-full px-4 py-1.5 text-xs xl:text-sm font-medium transition-colors duration-200 ${
+                  className={`relative rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide transition-colors duration-200 ${
                     isActive
-                      ? "text-cyan-100 font-semibold"
-                      : "text-white/65 hover:text-white"
+                      ? "text-white"
+                      : "text-zinc-600 hover:text-zinc-950"
                   }`}
                 >
-                  {/* Soft Hover Track */}
-                  {isHovered && !isActive && (
-                    <motion.span
-                      layoutId="navbar-hover-pill"
-                      transition={{ type: "spring", stiffness: 450, damping: 35 }}
-                      className="absolute inset-0 -z-20 rounded-full bg-white/[0.06]"
-                    />
-                  )}
-
-                  {/* Active Sliding Neon Pill */}
                   {isActive && (
                     <motion.span
                       layoutId="navbar-active-pill"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-full border border-cyan-300/40 bg-gradient-to-r from-cyan-400/20 via-sky-400/15 to-indigo-400/20 shadow-[0_0_20px_rgba(34,211,238,0.28)]"
+                      transition={{
+                        type: "spring",
+                        stiffness: 400,
+                        damping: 32,
+                      }}
+                      className="absolute inset-0 z-0 rounded-full bg-[#E85D2A] shadow-sm"
                     />
                   )}
-
-                  <span className="relative z-10 flex items-center gap-1.5">
-                    {isActive && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(34,211,238,0.95)]" />
-                    )}
-                    {item.label}
-                  </span>
+                  <span className="relative z-10">{item.label}</span>
                 </a>
               );
             })}
           </div>
 
-          {/* Right Actions: Shimmer Desktop CTA & Mobile Menu Toggle */}
-          <div className="relative z-10 flex items-center gap-2.5">
+          {/* Right Actions: Desktop CTA & Mobile Menu Toggle */}
+          <div className="relative z-10 flex items-center gap-2">
             <a
               href="#contact"
-              className="group relative hidden overflow-hidden rounded-full border border-cyan-300/40 bg-cyan-400/10 px-5 py-2 text-xs xl:text-sm font-semibold text-cyan-100 shadow-[0_0_20px_rgba(34,211,238,0.18)] transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-300/80 hover:bg-cyan-400/20 hover:text-white hover:shadow-[0_0_28px_rgba(34,211,238,0.38)] lg:inline-flex items-center gap-1.5"
+              className="group hidden items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E85D2A] lg:inline-flex"
             >
-              {/* Diagonal Sheen Sweep on Hover */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-              />
-              <span className="relative">Let&apos;s Talk</span>
+              <span>Let&apos;s Talk</span>
               <ArrowUpRight
-                size={15}
-                className="relative text-cyan-300 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                size={14}
+                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </a>
 
@@ -206,7 +156,7 @@ export function Navbar() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               onClick={() => setOpen((value) => !value)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white/90 transition-all duration-200 hover:border-cyan-300/50 hover:bg-cyan-400/15 hover:text-cyan-200 lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-950/15 bg-white text-zinc-900 transition-colors hover:border-[#E85D2A] hover:bg-[#E85D2A] hover:text-white lg:hidden"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {open ? (
@@ -215,9 +165,9 @@ export function Navbar() {
                     initial={{ rotate: -90, opacity: 0 }}
                     animate={{ rotate: 0, opacity: 1 }}
                     exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.18 }}
+                    transition={{ duration: 0.16 }}
                   >
-                    <X size={19} />
+                    <X size={17} />
                   </motion.span>
                 ) : (
                   <motion.span
@@ -225,9 +175,9 @@ export function Navbar() {
                     initial={{ rotate: 90, opacity: 0 }}
                     animate={{ rotate: 0, opacity: 1 }}
                     exit={{ rotate: -90, opacity: 0 }}
-                    transition={{ duration: 0.18 }}
+                    transition={{ duration: 0.16 }}
                   >
-                    <Menu size={19} />
+                    <Menu size={17} />
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -235,30 +185,30 @@ export function Navbar() {
           </div>
         </nav>
 
-        {/* Mobile & Tablet Glassmorphic Navigation Drawer */}
+        {/* Mobile & Tablet Clean Editorial Drawer */}
         <AnimatePresence>
           {open && (
             <motion.div
-              initial={{ opacity: 0, y: -16, scale: 0.97 }}
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.97 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-auto mt-3 max-w-7xl overflow-hidden rounded-[1.75rem] border border-cyan-300/20 bg-slate-950/95 p-4 shadow-[0_28px_70px_rgba(0,0,0,0.9)] backdrop-blur-2xl lg:hidden"
+              exit={{ opacity: 0, y: -10, scale: 0.98 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="mx-auto mt-2.5 max-w-[1320px] overflow-hidden rounded-2xl border border-zinc-950/10 bg-white p-4 shadow-[0_20px_50px_rgba(24,24,27,0.14)] lg:hidden"
             >
               {/* Top Drawer Status Header */}
-              <div className="mb-3 flex items-center justify-between border-b border-white/10 px-2 pb-3">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <div className="mb-3 flex items-center justify-between border-b border-zinc-950/10 px-2 pb-2.5">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#E85D2A]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#E85D2A] animate-pulse" />
                   Open to Opportunities
                 </span>
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-white/50">
-                  <Sparkles size={11} className="text-cyan-300" />
+                <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-zinc-500">
+                  <Sparkles size={11} className="text-[#E85D2A]" />
                   Navigation
                 </span>
               </div>
 
-              {/* Staggered Navigation Links */}
-              <div className="flex flex-col gap-1.5">
+              {/* Navigation Links */}
+              <div className="flex flex-col gap-1">
                 {navItems.map((item, idx) => {
                   const id = item.href.replace("#", "");
                   const isActive = active === id;
@@ -267,22 +217,21 @@ export function Navbar() {
                     <motion.a
                       key={item.href}
                       href={item.href}
-                      initial={{ opacity: 0, x: -12 }}
+                      initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: idx * 0.04, duration: 0.25 }}
+                      transition={{ delay: idx * 0.03, duration: 0.2 }}
                       onClick={() => setOpen(false)}
-                      className={`flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium transition-all ${
+                      className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-bold transition-colors ${
                         isActive
-                          ? "border border-cyan-300/35 bg-gradient-to-r from-cyan-400/20 to-indigo-400/10 font-semibold text-cyan-100 shadow-[0_0_20px_rgba(34,211,238,0.12)]"
-                          : "text-white/75 hover:bg-white/[0.06] hover:text-white"
+                          ? "bg-[#E85D2A] text-white"
+                          : "text-zinc-700 hover:bg-[#F7F6F2] hover:text-zinc-950"
                       }`}
                     >
                       <span>{item.label}</span>
-                      {isActive ? (
-                        <span className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(34,211,238,0.95)]" />
-                      ) : (
-                        <ArrowUpRight size={14} className="text-white/25" />
-                      )}
+                      <ArrowUpRight
+                        size={14}
+                        className={isActive ? "text-white" : "text-zinc-400"}
+                      />
                     </motion.a>
                   );
                 })}
@@ -292,10 +241,10 @@ export function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setOpen(false)}
-                className="neon-button mt-4 flex w-full items-center justify-center gap-2 py-3 text-sm font-semibold"
+                className="mt-3.5 flex w-full items-center justify-center gap-2 rounded-full bg-zinc-950 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#E85D2A]"
               >
                 <span>Let&apos;s Talk</span>
-                <ArrowUpRight size={16} />
+                <ArrowUpRight size={15} />
               </a>
             </motion.div>
           )}
@@ -311,7 +260,7 @@ export function Navbar() {
             exit={{ opacity: 0 }}
             onClick={() => setOpen(false)}
             aria-hidden="true"
-            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-40 bg-zinc-950/30 backdrop-blur-[2px] lg:hidden"
           />
         )}
       </AnimatePresence>

@@ -4,12 +4,12 @@ import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-mot
 export function TiltCard({
   children,
   className = "",
-  glow = "rgba(34, 211, 238, 0.24)",
-  maxTilt = 8,
+  glow = "rgba(232, 93, 42, 0.06)",
+  maxTilt = 4,
 }) {
   const [canTilt, setCanTilt] = useState(false);
 
-  // Enable 3D pointer tilt only on devices with fine pointer (mouse/trackpad) & reduced-motion off
+  // Enable subtle tilt only on devices with fine pointer (mouse/trackpad) & reduced-motion off
   useEffect(() => {
     const hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -28,14 +28,21 @@ export function TiltCard({
     };
   }, []);
 
-  const rotateX = useSpring(useMotionValue(0), { stiffness: 220, damping: 24, mass: 0.5 });
-  const rotateY = useSpring(useMotionValue(0), { stiffness: 220, damping: 24, mass: 0.5 });
+  const rotateX = useSpring(useMotionValue(0), {
+    stiffness: 240,
+    damping: 26,
+    mass: 0.4,
+  });
+  const rotateY = useSpring(useMotionValue(0), {
+    stiffness: 240,
+    damping: 26,
+    mass: 0.4,
+  });
   const mouseX = useMotionValue(50);
   const mouseY = useMotionValue(50);
 
-  // Dual-layer cursor spotlight & border highlight gradients
-  const spotlightBackground = useMotionTemplate`radial-gradient(420px circle at ${mouseX}% ${mouseY}%, ${glow}, transparent 65%)`;
-  const borderHighlight = useMotionTemplate`radial-gradient(260px circle at ${mouseX}% ${mouseY}%, rgba(103, 232, 249, 0.45), transparent 70%)`;
+  // Very subtle warm editorial tint on hover
+  const spotlightBackground = useMotionTemplate`radial-gradient(320px circle at ${mouseX}% ${mouseY}%, ${glow}, transparent 70%)`;
 
   const handleMove = (event) => {
     if (!canTilt) return;
@@ -73,44 +80,23 @@ export function TiltCard({
               }
             : undefined
         }
-        whileHover={canTilt ? { y: -5, scale: 1.01 } : undefined}
-        transition={{ type: "spring", stiffness: 260, damping: 26 }}
-        className={`glass-panel group relative h-full overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] border border-white/10 bg-gradient-to-br from-white/[0.06] via-white/[0.02] to-transparent shadow-[0_14px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl transition-colors duration-300 hover:border-cyan-300/35 ${className}`}
+        whileHover={canTilt ? { y: -3 } : undefined}
+        transition={{ type: "spring", stiffness: 280, damping: 28 }}
+        className={`group relative h-full overflow-hidden rounded-2xl border border-zinc-950/10 bg-white shadow-[0_8px_24px_rgba(24,24,27,0.04)] transition-all duration-300 hover:border-[#E85D2A] hover:shadow-[0_14px_34px_rgba(232,93,42,0.1)] ${className}`}
       >
-        {/* Top Edge Crisp Hairline Highlight */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/45 to-transparent opacity-40 transition-opacity duration-300 group-hover:opacity-100"
-        />
-
-        {/* Cursor-Tracking Border Rim Glow */}
-        {canTilt && (
-          <motion.div
-            aria-hidden="true"
-            style={{ background: borderHighlight }}
-            className="pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 mix-blend-screen transition-opacity duration-300 group-hover:opacity-100"
-          />
-        )}
-
-        {/* Cursor-Tracking Ambient Radial Spotlight */}
+        {/* Subtle Warm Editorial Spotlight on Desktop Hover */}
         {canTilt && (
           <motion.div
             aria-hidden="true"
             style={{ background: spotlightBackground }}
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           />
         )}
 
-        {/* Inner Glass Bevel Ring */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.06]"
-        />
-
-        {/* 3D Elevated Content Layer (Crisp text rendering without sub-pixel blur) */}
+        {/* Content Layer */}
         <div
           className="relative z-10 h-full"
-          style={canTilt ? { transform: "translateZ(18px)" } : undefined}
+          style={canTilt ? { transform: "translateZ(10px)" } : undefined}
         >
           {children}
         </div>

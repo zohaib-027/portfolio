@@ -14,15 +14,15 @@ export function Preloader({ onComplete }) {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          doneTimer = setTimeout(() => setIsDone(true), 260);
-          completeTimer = setTimeout(() => onComplete?.(), 1500);
+          doneTimer = setTimeout(() => setIsDone(true), 220);
+          completeTimer = setTimeout(() => onComplete?.(), 1350);
           return 100;
         }
-        // Subtle natural acceleration curve
+        // Smooth natural acceleration curve
         const step = prev < 40 ? 3 : prev < 80 ? 2 : 1;
         return Math.min(prev + step, 100);
       });
-    }, 24);
+    }, 22);
 
     return () => {
       clearInterval(interval);
@@ -34,7 +34,7 @@ export function Preloader({ onComplete }) {
   const getBootStatus = (value) => {
     if (value < 30) return "Initializing Core Modules...";
     if (value < 60) return "Mounting MERN Architecture...";
-    if (value < 92) return "Compiling Interactive UI...";
+    if (value < 92) return "Compiling Editorial UI...";
     return "Environment Ready";
   };
 
@@ -45,39 +45,46 @@ export function Preloader({ onComplete }) {
 
   return (
     <motion.div
-      exit={{ opacity: 0, scale: 1.04, filter: "blur(10px)" }}
-      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#030712] px-5 text-white select-none"
+      exit={{ opacity: 0, y: -12 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#F7F6F2] px-5 text-zinc-950 select-none"
     >
-      {/* Subtle Masked Blueprint Grid Texture */}
+      {/* Editorial Vertical Grid Lines */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:42px_42px] [mask-image:radial-gradient(ellipse_65%_65%_at_50%_50%,#000_40%,transparent_100%)]"
-      />
+        className="pointer-events-none absolute inset-0 grid grid-cols-2 lg:grid-cols-4"
+      >
+        <div className="border-r border-zinc-950/[0.06]" />
+        <div className="border-r border-zinc-950/[0.06]" />
+        <div className="hidden border-r border-zinc-950/[0.06] lg:block" />
+        <div className="hidden lg:block" />
+      </div>
 
-      {/* Ambient Radial Lighting */}
+      {/* Minimal Editorial Corner Brackets */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-1/4 h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-cyan-500/14 blur-[130px]"
+        className="pointer-events-none absolute left-5 top-5 h-5 w-5 border-l-2 border-t-2 border-zinc-950/20 sm:left-8 sm:top-8 sm:h-7 sm:w-7"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-1/4 h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-indigo-500/14 blur-[130px]"
+        className="pointer-events-none absolute right-5 top-5 h-5 w-5 border-r-2 border-t-2 border-zinc-950/20 sm:right-8 sm:top-8 sm:h-7 sm:w-7"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-5 left-5 h-5 w-5 border-b-2 border-l-2 border-zinc-950/20 sm:bottom-8 sm:left-8 sm:h-7 sm:w-7"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-5 right-5 h-5 w-5 border-b-2 border-r-2 border-zinc-950/20 sm:bottom-8 sm:right-8 sm:h-7 sm:w-7"
       />
 
-      {/* Architectural HUD Corner Brackets */}
-      <div aria-hidden="true" className="pointer-events-none absolute left-5 top-5 h-6 w-6 border-l border-t border-cyan-300/35 sm:left-8 sm:top-8 sm:h-8 sm:w-8" />
-      <div aria-hidden="true" className="pointer-events-none absolute right-5 top-5 h-6 w-6 border-r border-t border-cyan-300/35 sm:right-8 sm:top-8 sm:h-8 sm:w-8" />
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-5 left-5 h-6 w-6 border-b border-l border-cyan-300/35 sm:bottom-8 sm:left-8 sm:h-8 sm:w-8" />
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-5 right-5 h-6 w-6 border-b border-r border-cyan-300/35 sm:bottom-8 sm:right-8 sm:h-8 sm:w-8" />
-
-      {/* Top Subtle Terminal Status Badge */}
-      <div className="absolute top-6 sm:top-8 flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] sm:text-xs text-white/60 backdrop-blur-xl">
+      {/* Top Subtle Status Pill */}
+      <div className="absolute top-6 flex items-center gap-2 rounded-full border border-zinc-950/10 bg-white px-3.5 py-1.5 font-mono text-[10px] font-semibold text-zinc-600 shadow-sm sm:top-8 sm:text-xs">
         <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E85D2A] opacity-75" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-[#E85D2A]" />
         </span>
-        <Terminal size={12} className="text-cyan-300" />
+        <Terminal size={12} className="text-[#E85D2A]" />
         <span>zohaib.portfolio // v2.6</span>
       </div>
 
@@ -89,38 +96,31 @@ export function Preloader({ onComplete }) {
               key="loading-stage"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16, scale: 0.96 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
+              exit={{ opacity: 0, y: -14, scale: 0.96 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
               className="flex w-full flex-col items-center"
             >
-              {/* Concentric Orbital SVG Progress Ring & Glass Monogram Emblem */}
-              <div className="relative mb-8 flex h-32 w-32 sm:h-36 sm:w-36 items-center justify-center">
-                {/* Outer Dashed Orbit */}
+              {/* Minimal Concentric Progress Ring & ZB Emblem */}
+              <div className="relative mb-7 flex h-28 w-28 items-center justify-center sm:h-32 sm:w-32">
+                {/* Outer Rotating Dashed Orbit */}
                 <motion.div
                   animate={{ rotate: 360 }}
-                  transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                  className="absolute inset-0 rounded-full border border-dashed border-cyan-300/30"
+                  transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+                  className="absolute inset-0 rounded-full border border-dashed border-zinc-950/15"
                 />
 
-                {/* SVG Exact Progress Ring */}
+                {/* SVG Exact Orange Progress Ring */}
                 <svg
                   className="absolute inset-0 h-full w-full -rotate-90"
                   viewBox="0 0 132 132"
                   aria-hidden="true"
                 >
-                  <defs>
-                    <linearGradient id="preloaderRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#22d3ee" />
-                      <stop offset="50%" stopColor="#38bdf8" />
-                      <stop offset="100%" stopColor="#6366f1" />
-                    </linearGradient>
-                  </defs>
                   <circle
                     cx="66"
                     cy="66"
                     r={radius}
                     fill="none"
-                    stroke="rgba(255,255,255,0.08)"
+                    stroke="rgba(24,24,27,0.08)"
                     strokeWidth="2.5"
                   />
                   <circle
@@ -128,48 +128,48 @@ export function Preloader({ onComplete }) {
                     cy="66"
                     r={radius}
                     fill="none"
-                    stroke="url(#preloaderRingGrad)"
+                    stroke="#E85D2A"
                     strokeWidth="3"
                     strokeLinecap="round"
                     strokeDasharray={circumference}
                     strokeDashoffset={strokeDashoffset}
-                    className="transition-[stroke-dashoffset] duration-75 ease-out drop-shadow-[0_0_8px_rgba(34,211,238,0.65)]"
+                    className="transition-[stroke-dashoffset] duration-75 ease-out"
                   />
                 </svg>
 
-                {/* Center Frosted Glass ZB Badge */}
-                <div className="relative flex h-16 w-16 sm:h-18 sm:w-18 items-center justify-center rounded-2xl border border-cyan-300/40 bg-gradient-to-br from-white/[0.12] to-white/[0.02] shadow-[0_0_30px_rgba(34,211,238,0.2)] backdrop-blur-xl">
-                  <span className="font-display text-lg sm:text-xl font-extrabold tracking-wider text-white">
+                {/* Center Clean ZB Badge */}
+                <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-950 text-white shadow-sm sm:h-16 sm:w-16">
+                  <span className="font-display text-lg font-black tracking-wider sm:text-xl">
                     ZB
                   </span>
                 </div>
               </div>
 
-              {/* Monospace Percentage Readout */}
+              {/* Compact Percentage Readout */}
               <div className="flex items-baseline justify-center font-display">
-                <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-400 bg-clip-text text-5xl sm:text-6xl font-extrabold tracking-tight text-transparent tabular-nums">
+                <span className="text-4xl font-black tracking-tight text-zinc-950 tabular-nums sm:text-5xl">
                   {progress}
                 </span>
-                <span className="ml-1 text-xl sm:text-2xl font-bold text-cyan-300">
+                <span className="ml-1 text-lg font-black text-[#E85D2A] sm:text-xl">
                   %
                 </span>
               </div>
 
-              {/* Sleek Glass Progress Track */}
-              <div className="mt-5 w-full max-w-[260px] sm:max-w-[300px]">
-                <div className="h-1.5 w-full overflow-hidden rounded-full border border-white/10 bg-white/[0.06] p-[1px]">
+              {/* Minimal Editorial Progress Bar */}
+              <div className="mt-4 w-full max-w-[240px] sm:max-w-[280px]">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-950/[0.08]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 transition-all duration-75 shadow-[0_0_16px_rgba(34,211,238,0.85)]"
+                    className="h-full rounded-full bg-[#E85D2A] transition-all duration-75"
                     style={{ width: `${progress}%` }}
                   />
                 </div>
 
-                {/* Live Boot Status Row */}
-                <div className="mt-3 flex items-center justify-between font-mono text-[10px] sm:text-[11px] text-white/55">
+                {/* Live Status Row */}
+                <div className="mt-2.5 flex items-center justify-between font-mono text-[10px] font-medium text-zinc-500 sm:text-[11px]">
                   <span className="truncate">{getBootStatus(progress)}</span>
                   <span
-                    className={`shrink-0 font-semibold ${
-                      progress < 100 ? "text-cyan-300/90" : "text-emerald-300"
+                    className={`shrink-0 font-bold ${
+                      progress < 100 ? "text-zinc-950" : "text-[#E85D2A]"
                     }`}
                   >
                     {progress < 100 ? "SYS_INIT" : "READY"}
@@ -181,24 +181,21 @@ export function Preloader({ onComplete }) {
             /* Editorial Welcome Reveal Stage */
             <motion.div
               key="welcome-stage"
-              initial={{ opacity: 0, scale: 0.92, y: 16 }}
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col items-center text-center px-2"
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col items-center px-2 text-center"
             >
-              <span className="mb-3.5 inline-flex items-center gap-1.5 rounded-full border border-cyan-300/30 bg-cyan-400/10 px-4 py-1 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-cyan-200 shadow-[0_0_20px_rgba(34,211,238,0.18)]">
-                <Sparkles size={12} className="text-cyan-300" />
+              <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#E85D2A]/25 bg-[#E85D2A]/10 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#C84A1B] sm:text-[11px]">
+                <Sparkles size={11} className="text-[#E85D2A]" />
                 Welcome to my portfolio
               </span>
 
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white">
-                M. Zohaib{" "}
-                <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-400 bg-clip-text text-transparent">
-                  Butt
-                </span>
+              <h1 className="font-display text-3xl font-black uppercase tracking-tight text-zinc-950 sm:text-5xl">
+                M. Zohaib <span className="text-[#E85D2A]">Butt</span>
               </h1>
 
-              <p className="mt-3 text-xs sm:text-sm font-medium uppercase tracking-[0.24em] text-white/55">
+              <p className="mt-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500 sm:text-xs">
                 Software Engineer &amp; Full-Stack Developer
               </p>
             </motion.div>
@@ -207,7 +204,7 @@ export function Preloader({ onComplete }) {
       </div>
 
       {/* Bottom Subtle Signature */}
-      <div className="absolute bottom-6 sm:bottom-8 font-mono text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-white/35">
+      <div className="absolute bottom-6 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-400 sm:bottom-8 sm:text-[11px]">
         Crafted with Precision
       </div>
     </motion.div>
