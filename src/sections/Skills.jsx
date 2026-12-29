@@ -133,10 +133,10 @@ export function Skills() {
                     <motion.span
                       layoutId="skills-filter-pill"
                       transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-xl bg-[#E85D2A] shadow-sm"
+                      className="absolute inset-0 z-0 rounded-xl bg-[#E85D2A] shadow-sm"
                     />
                   )}
-                  {category}
+                  <span className="relative z-10">{category}</span>
                 </button>
               );
             })}
