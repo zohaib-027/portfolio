@@ -118,7 +118,7 @@ export function Hero() {
           >
             Crafting responsive web applications, secure REST APIs, and scalable
             digital products as a{" "}
-            <span className="font-bold text-[#E85D2A]">
+            <span className="font-bold text-[#E85D2A] [&_*]:!text-[#E85D2A] [&_*]:!border-[#E85D2A] [&_span]:!bg-[#E85D2A]/10">
               <TypingText words={words} />
             </span>{" "}
             from Gujrat, Pakistan.
