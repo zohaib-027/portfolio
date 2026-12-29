@@ -11,79 +11,96 @@ import { Journey } from "./sections/Journey";
 import { Projects } from "./sections/Projects";
 import { Skills } from "./sections/Skills";
 import ChatWidget from "./sections/ChatWidget";
-import { useMousePosition } from "./hooks/useMousePosition";
 
 function Loader({ onComplete }) {
   const [progress, setProgress] = useState(0);
   const [isDone, setIsDone] = useState(false);
 
   useEffect(() => {
-    // Smooth progress counter logic
+    let doneTimer;
+    let completeTimer;
+
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          setTimeout(() => setIsDone(true), 250); // Show "WELCOME TO"
-          setTimeout(() => onComplete(), 1400);  // Unmount loader
+          doneTimer = setTimeout(() => setIsDone(true), 220);
+          completeTimer = setTimeout(() => onComplete?.(), 1300);
           return 100;
         }
         return prev + 2;
       });
     }, 20);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      clearTimeout(doneTimer);
+      clearTimeout(completeTimer);
+    };
   }, [onComplete]);
 
   return (
     <motion.div
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, y: -40 }}
-      transition={{ duration: 0.65, ease: "easeInOut" }}
-      className="fixed inset-0 z-[100] grid place-items-center bg-midnight text-white font-sans overflow-hidden"
+      exit={{ opacity: 0, y: -16 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-[#F7F6F2] px-5 font-sans text-zinc-950 select-none"
     >
-      {/* Background Neon Glow Effects */}
-      <div className="absolute h-80 w-80 rounded-full bg-cyan-500/10 blur-[130px]" />
-      <div className="absolute h-80 w-80 rounded-full bg-violet-500/10 blur-[130px]" />
+      {/* Editorial Vertical Grid Lines */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 grid grid-cols-2 lg:grid-cols-4"
+      >
+        <div className="border-r border-zinc-950/[0.06]" />
+        <div className="border-r border-zinc-950/[0.06]" />
+        <div className="hidden border-r border-zinc-950/[0.06] lg:block" />
+        <div className="hidden lg:block" />
+      </div>
 
-      <div className="relative z-10 flex flex-col items-center">
+      <div className="relative z-10 flex w-full max-w-sm flex-col items-center">
         {!isDone ? (
           <>
-            {/* Double Neon Spinner Ring */}
-            <div className="relative flex items-center justify-center mb-7">
-              <div className="h-24 w-24 rounded-full border-2 border-cyan-500/20 border-t-cyan-300 border-r-cyan-300 animate-spin shadow-[0_0_20px_rgba(68,216,255,0.4)]" />
-              <div className="absolute h-16 w-16 rounded-full border-2 border-violet-500/20 border-b-violet-400 border-l-violet-400 animate-spin [animation-direction:reverse] shadow-[0_0_20px_rgba(167,139,250,0.4)]" />
-              <span className="absolute font-display text-xl font-bold text-white tracking-widest">ZB</span>
+            {/* Minimal Spinner Ring */}
+            <div className="relative mb-6 flex h-24 w-24 items-center justify-center">
+              <div className="h-24 w-24 rounded-full border-2 border-zinc-950/10 border-t-[#E85D2A] border-r-[#E85D2A] animate-spin" />
+              <div className="absolute h-16 w-16 rounded-full border-2 border-zinc-950/10 border-b-zinc-950 animate-spin [animation-direction:reverse]" />
+              <span className="absolute font-display text-lg font-black tracking-wider text-zinc-950">
+                ZB
+              </span>
             </div>
 
-            {/* Counter Percentage */}
-            <h1 className="font-display text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400">
-              {progress}<span className="text-2xl text-cyan-300">%</span>
+            {/* Percentage Readout */}
+            <h1 className="font-display text-4xl font-black tracking-tight text-zinc-950 tabular-nums sm:text-5xl">
+              {progress}
+              <span className="ml-0.5 text-xl font-black text-[#E85D2A] sm:text-2xl">
+                %
+              </span>
             </h1>
 
-            {/* Neon Progress Bar */}
-            <div className="mt-5 h-1.5 w-52 overflow-hidden rounded-full bg-white/10 p-[1px]">
+            {/* Minimal Orange Progress Track */}
+            <div className="mt-4 h-1.5 w-52 overflow-hidden rounded-full bg-zinc-950/[0.08] sm:w-60">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 transition-all duration-75 shadow-[0_0_14px_rgba(68,216,255,0.9)]"
+                className="h-full rounded-full bg-[#E85D2A] transition-all duration-75"
                 style={{ width: `${progress}%` }}
               />
             </div>
-            
-            <p className="mt-3 text-xs tracking-[0.25em] uppercase text-white/50 font-medium">
+
+            <p className="mt-3 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-zinc-500">
               Loading Portfolio...
             </p>
           </>
         ) : (
-          /* Welcome Text Animation */
+          /* Editorial Welcome Reveal */
           <motion.div
-            initial={{ scale: 0.85, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
+            initial={{ scale: 0.94, opacity: 0, y: 10 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="text-center"
           >
-            <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 drop-shadow-[0_0_25px_rgba(68,216,255,0.7)]">
-              WELCOME TO
+            <h1 className="font-display text-3xl font-black uppercase tracking-tight text-zinc-950 sm:text-5xl">
+              WELCOME <span className="text-[#E85D2A]">TO</span>
             </h1>
-            <p className="mt-2.5 text-xs sm:text-sm tracking-[0.35em] uppercase text-cyan-200/80 font-medium">
+            <p className="mt-2 font-mono text-xs font-semibold uppercase tracking-[0.26em] text-zinc-500 sm:text-sm">
               M. Zohaib Butt Portfolio
             </p>
           </motion.div>
@@ -95,31 +112,22 @@ function Loader({ onComplete }) {
 
 export default function App() {
   const [loading, setLoading] = useState(true);
-  const mouse = useMousePosition();
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-midnight text-white">
+    <div className="min-h-screen overflow-x-hidden bg-[#F7F6F2] text-zinc-950">
       <AnimatePresence>
         {loading && <Loader onComplete={() => setLoading(false)} />}
       </AnimatePresence>
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[1] opacity-80"
-        style={{
-          background: `radial-gradient(520px circle at ${mouse.x}px ${mouse.y}px, rgba(68,216,255,.12), transparent 42%)`
-        }}
-      />
+      {/* Subtle Editorial Particles */}
       <ParticleCanvas />
-      <div aria-hidden="true" className="fixed inset-0 z-0 bg-radial-neon" />
-      <div aria-hidden="true" className="fixed inset-0 z-0 bg-[linear-gradient(rgba(255,255,255,.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.035)_1px,transparent_1px)] bg-[size:72px_72px] opacity-[0.11]" />
-      
+
       <Navbar />
-      
-      <motion.main 
-        initial={{ opacity: 0 }} 
-        animate={{ opacity: 1 }} 
-        transition={{ duration: 0.7, delay: 0.25 }}
+
+      <motion.main
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.55, delay: 0.15 }}
       >
         <Hero />
         <About />
