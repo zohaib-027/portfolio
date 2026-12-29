@@ -41,8 +41,11 @@ export function Preloader({ onComplete }) {
   const shape3X = useTransform(smoothX, [-1, 1], [-16, 16]);
   const shape3Y = useTransform(smoothY, [-1, 1], [18, -18]);
 
-  const stageX = useTransform(smoothX, [-1, 1], [-8, 8]);
-  const stageY = useTransform(smoothY, [-1, 1], [-6, 6]);
+  // 3D Stage Parallax + Tilt for Welcome & Loading stages
+  const stageX = useTransform(smoothX, [-1, 1], [-10, 10]);
+  const stageY = useTransform(smoothY, [-1, 1], [-8, 8]);
+  const stageRotX = useTransform(smoothY, [-1, 1], [8, -8]);
+  const stageRotY = useTransform(smoothX, [-1, 1], [-10, 10]);
 
   // Interactive Orange Cursor Spotlight
   const cursorSpotlight = useMotionTemplate`radial-gradient(500px circle at ${mousePxX}% ${mousePxY}%, rgba(232, 93, 42, 0.16), rgba(232, 93, 42, 0.04) 42%, transparent 72%)`;
@@ -93,10 +96,9 @@ export function Preloader({ onComplete }) {
         if (prev >= 100) {
           clearInterval(interval);
           doneTimer = setTimeout(() => setIsDone(true), 220);
-          completeTimer = setTimeout(() => onComplete?.(), 1350);
+          completeTimer = setTimeout(() => onComplete?.(), 1650);
           return 100;
         }
-        // Smooth natural acceleration curve
         const step = prev < 40 ? 3 : prev < 80 ? 2 : 1;
         return Math.min(prev + step, 100);
       });
@@ -116,7 +118,6 @@ export function Preloader({ onComplete }) {
     return "Environment Ready";
   };
 
-  // SVG Ring math
   const radius = 56;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (progress / 100) * circumference;
@@ -126,8 +127,8 @@ export function Preloader({ onComplete }) {
       ref={containerRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      exit={{ opacity: 0, y: -12 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      exit={{ opacity: 0, scale: 1.04, filter: "blur(4px)" }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#F7F6F2] px-5 text-zinc-950 select-none [perspective:1200px]"
     >
       {/* Editorial Vertical Grid Lines */}
@@ -268,31 +269,45 @@ export function Preloader({ onComplete }) {
         <span>zohaib.portfolio // v2.6</span>
       </div>
 
-      {/* Main Centered Stage with Subtle 3D Parallax */}
+      {/* Main Centered 3D Stage */}
       <motion.div
-        style={canTrackPointer ? { x: stageX, y: stageY } : undefined}
-        className="relative z-10 flex w-full max-w-md flex-col items-center"
+        style={
+          canTrackPointer
+            ? {
+                x: stageX,
+                y: stageY,
+                rotateX: stageRotX,
+                rotateY: stageRotY,
+                transformStyle: "preserve-3d",
+              }
+            : { transformStyle: "preserve-3d" }
+        }
+        className="relative z-10 flex w-full max-w-xl flex-col items-center [perspective:1200px]"
       >
         <AnimatePresence mode="wait">
           {!isDone ? (
             <motion.div
               key="loading-stage"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -14, scale: 0.96 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-              className="flex w-full flex-col items-center"
+              initial={{ opacity: 0, y: 12, rotateX: -12 }}
+              animate={{ opacity: 1, y: 0, rotateX: 0 }}
+              exit={{
+                opacity: 0,
+                rotateX: 55,
+                y: -36,
+                scale: 0.88,
+                transition: { duration: 0.35, ease: [0.4, 0, 1, 1] },
+              }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
+              className="flex w-full flex-col items-center [transform-style:preserve-3d]"
             >
               {/* Minimal Concentric Progress Ring & ZB Emblem */}
               <div className="relative mb-7 flex h-28 w-28 items-center justify-center sm:h-32 sm:w-32">
-                {/* Outer Rotating Dashed Orbit */}
                 <motion.div
                   animate={{ rotate: 360 }}
                   transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
                   className="absolute inset-0 rounded-full border border-dashed border-zinc-950/15"
                 />
 
-                {/* SVG Exact Orange Progress Ring */}
                 <svg
                   className="absolute inset-0 h-full w-full -rotate-90"
                   viewBox="0 0 132 132"
@@ -320,8 +335,7 @@ export function Preloader({ onComplete }) {
                   />
                 </svg>
 
-                {/* Center Clean ZB Badge */}
-                <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-950 text-white shadow-[0_12px_24px_rgba(24,24,27,0.22)] sm:h-16 sm:w-16">
+                <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-950 text-white shadow-[0_12px_24px_rgba(24,24,27,0.22)] [transform:translateZ(20px)] sm:h-16 sm:w-16">
                   <span className="font-display text-lg font-black tracking-wider sm:text-xl">
                     ZB
                   </span>
@@ -347,7 +361,6 @@ export function Preloader({ onComplete }) {
                   />
                 </div>
 
-                {/* Live Status Row */}
                 <div className="mt-2.5 flex items-center justify-between font-mono text-[10px] font-medium text-zinc-500 sm:text-[11px]">
                   <span className="truncate">{getBootStatus(progress)}</span>
                   <span
@@ -361,26 +374,60 @@ export function Preloader({ onComplete }) {
               </div>
             </motion.div>
           ) : (
-            /* Editorial Welcome Reveal Stage */
+            /* 3D Extruded Welcome Reveal Stage */
             <motion.div
               key="welcome-stage"
-              initial={{ opacity: 0, scale: 0.94, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col items-center px-2 text-center"
+              initial={{ opacity: 0, rotateX: -55, y: 42, scale: 0.86 }}
+              animate={{ opacity: 1, rotateX: 0, y: 0, scale: 1 }}
+              transition={{
+                duration: 0.72,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="relative flex flex-col items-center px-3 text-center [transform-style:preserve-3d]"
             >
-              <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#E85D2A]/25 bg-[#E85D2A]/10 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#C84A1B] sm:text-[11px]">
-                <Sparkles size={11} className="text-[#E85D2A]" />
+              {/* Floating 3D Pill Badge */}
+              <motion.span
+                initial={{ opacity: 0, y: 18, scale: 0.85 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ delay: 0.08, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-[#E85D2A]/30 bg-white/95 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#C84A1B] shadow-[0_12px_28px_rgba(232,93,42,0.16)] backdrop-blur-sm [transform:translateZ(35px)] sm:text-[11px]"
+              >
+                <Sparkles size={12} className="text-[#E85D2A]" />
                 Welcome to my portfolio
-              </span>
+              </motion.span>
 
-              <h1 className="font-display text-3xl font-black uppercase tracking-tight text-zinc-950 sm:text-5xl">
-                M. Zohaib <span className="text-[#E85D2A]">Butt</span>
-              </h1>
+              {/* 3D Extruded Main Title */}
+              <motion.h1
+                initial={{ opacity: 0, rotateX: -70, y: 24 }}
+                animate={{ opacity: 1, rotateX: 0, y: 0 }}
+                transition={{ delay: 0.16, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                style={{
+                  textShadow:
+                    "0 1px 0 rgba(24,24,27,0.12), 0 3px 0 rgba(24,24,27,0.08), 0 6px 0 rgba(24,24,27,0.05), 0 18px 34px rgba(24,24,27,0.14)",
+                }}
+                className="font-display text-4xl font-black uppercase tracking-tight text-zinc-950 [transform:translateZ(60px)] sm:text-6xl"
+              >
+                M. Zohaib{" "}
+                <span
+                  style={{
+                    textShadow:
+                      "0 1px 0 #c94819, 0 3px 0 #b13b11, 0 6px 0 rgba(177,59,17,0.4), 0 18px 32px rgba(232,93,42,0.32)",
+                  }}
+                  className="text-[#E85D2A]"
+                >
+                  Butt
+                </span>
+              </motion.h1>
 
-              <p className="mt-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-500 sm:text-xs">
+              {/* 3D Subtitle */}
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.28, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-zinc-600 [transform:translateZ(25px)] sm:text-xs"
+              >
                 Software Engineer &amp; Full-Stack Developer
-              </p>
+              </motion.p>
             </motion.div>
           )}
         </AnimatePresence>
