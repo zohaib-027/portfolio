@@ -1,161 +1,64 @@
 import { useState, useMemo } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useMotionValue,
-  useMotionTemplate,
-} from "framer-motion";
-import { Sparkles, Layers } from "lucide-react";
-import { Section } from "../components/Section";
-import { TiltCard } from "../components/TiltCard";
+import { motion, AnimatePresence } from "framer-motion";
+import { Layers, Sparkles } from "lucide-react";
 import { skills } from "../data";
 
 // Smart category fallback if a skill in data.js doesn't specify `category`
 function getSkillCategory(skill) {
   if (skill.category) return skill.category;
   const name = (skill.name || "").toLowerCase();
-  if (name.includes("react") || name.includes("tailwind") || name.includes("html") || name.includes("css")) {
+  if (
+    name.includes("react") ||
+    name.includes("tailwind") ||
+    name.includes("html") ||
+    name.includes("css")
+  ) {
     return "Frontend";
   }
-  if (name.includes("node") || name.includes("express") || name.includes("mongo") || name.includes("mysql") || name.includes("rest") || name.includes("jwt")) {
+  if (
+    name.includes("node") ||
+    name.includes("express") ||
+    name.includes("mongo") ||
+    name.includes("mysql") ||
+    name.includes("rest") ||
+    name.includes("jwt")
+  ) {
     return "Backend & APIs";
   }
-  if (name.includes("javascript") || name.includes("c++") || name.includes("python") || name.includes("java")) {
+  if (
+    name.includes("javascript") ||
+    name.includes("c++") ||
+    name.includes("python") ||
+    name.includes("java")
+  ) {
     return "Languages";
   }
   return "Tools & Systems";
 }
 
 function getProficiencyTier(level) {
-  if (level >= 90) return { label: "Expert", dot: "bg-emerald-400" };
-  if (level >= 80) return { label: "Advanced", dot: "bg-cyan-400" };
-  return { label: "Proficient", dot: "bg-indigo-400" };
+  if (level >= 90) return "Expert";
+  if (level >= 80) return "Advanced";
+  return "Proficient";
 }
 
-function SkillCard({ skill, index }) {
-  const { name, level, icon: Icon, color } = skill;
-  const category = getSkillCategory(skill);
-  const tier = getProficiencyTier(level);
-  const cardIndex = String(index + 1).padStart(2, "0");
-
-  // Interactive cursor-following spotlight per card
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const spotlight = useMotionTemplate`radial-gradient(240px circle at ${mouseX}px ${mouseY}px, rgba(34, 211, 238, 0.16), transparent 72%)`;
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
-  };
-
-  return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, scale: 0.95, y: 20 }}
-      whileInView={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.94 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{
-        duration: 0.45,
-        delay: Math.min(index * 0.035, 0.25),
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="h-full"
-    >
-      <TiltCard
-        onMouseMove={handleMouseMove}
-        className="group relative flex h-full min-h-[205px] flex-col justify-between overflow-hidden rounded-[1.5rem] border border-white/10 bg-gradient-to-br from-white/[0.07] via-white/[0.025] to-slate-950/70 p-5 shadow-[0_16px_45px_rgba(0,0,0,0.45)] backdrop-blur-2xl transition-all duration-300 hover:border-cyan-300/40 hover:shadow-[0_20px_55px_rgba(0,0,0,0.6)]"
-      >
-        {/* Interactive Cursor Spotlight */}
-        <motion.div
-          aria-hidden="true"
-          style={{ background: spotlight }}
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        />
-
-        {/* Subtle Blueprint Grid Texture */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:22px_22px]"
-        />
-
-        {/* Top Gradient Hairline */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-7 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        />
-
-        <div className="relative z-10">
-          {/* Header: Glowing Icon Badge & Index / Category */}
-          <div className="mb-4 flex items-start justify-between gap-2">
-            <div className="relative">
-              <div
-                aria-hidden="true"
-                className={`absolute -inset-1 rounded-2xl bg-gradient-to-br ${color} opacity-35 blur-md transition-opacity duration-300 group-hover:opacity-70`}
-              />
-              <div
-                className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-gradient-to-br ${color} text-white shadow-lg transition-transform duration-300 group-hover:scale-105`}
-              >
-                <Icon size={22} />
-              </div>
-            </div>
-
-            <div className="flex flex-col items-end gap-1">
-              <span className="truncate rounded-lg border border-white/10 bg-white/[0.05] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-cyan-200/80">
-                {category}
-              </span>
-              <span className="font-mono text-[10px] font-bold tracking-widest text-white/25 transition-colors group-hover:text-cyan-300/70">
-                #{cardIndex}
-              </span>
-            </div>
-          </div>
-
-          {/* Skill Name & Proficiency Tier */}
-          <div className="mt-2">
-            <h3 className="font-display text-base sm:text-[1.05rem] font-bold leading-snug text-white transition-colors group-hover:text-cyan-100">
-              {name}
-            </h3>
-
-            <div className="mt-2 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/55">
-                <span className={`h-1.5 w-1.5 rounded-full ${tier.dot}`} />
-                {tier.label}
-              </span>
-              <span className="font-mono text-xs sm:text-sm font-bold text-cyan-300">
-                {level}%
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Animated Glowing Progress Bar */}
-        <div className="relative z-10 mt-5">
-          <div className="h-2 w-full overflow-hidden rounded-full border border-white/[0.07] bg-black/50 p-[1px]">
-            <motion.div
-              initial={{ width: 0 }}
-              whileInView={{ width: `${level}%` }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{
-                duration: 1.0,
-                delay: 0.08 + Math.min(index * 0.025, 0.25),
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className={`h-full rounded-full bg-gradient-to-r ${color} shadow-[0_0_12px_rgba(34,211,238,0.4)]`}
-            />
-          </div>
-        </div>
-      </TiltCard>
-    </motion.div>
-  );
-}
+const fadeUp = {
+  hidden: { opacity: 0, y: 18 },
+  visible: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] },
+  }),
+};
 
 export function Skills() {
   const [activeCategory, setActiveCategory] = useState("All");
 
-  // Extract unique categories dynamically (with smart fallback)
+  // Extract unique categories dynamically
   const categories = useMemo(() => {
-    const unique = Array.from(new Set(skills.map((skill) => getSkillCategory(skill))));
+    const unique = Array.from(
+      new Set(skills.map((skill) => getSkillCategory(skill)))
+    );
     return ["All", ...unique];
   }, []);
 
@@ -165,26 +68,54 @@ export function Skills() {
     return skills.filter((skill) => getSkillCategory(skill) === activeCategory);
   }, [activeCategory]);
 
-  return (
-    <Section
-      id="skills"
-      eyebrow="Technical Proficiency"
-      title="A modern stack for scalable web apps & robust software engineering."
-    >
-      <div className="relative">
-        {/* Ambient Contained Glows */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-20 top-6 h-72 w-72 sm:h-80 sm:w-80 rounded-full bg-cyan-500/10 blur-[120px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-20 bottom-6 h-72 w-72 sm:h-80 sm:w-80 rounded-full bg-indigo-500/10 blur-[120px]"
-        />
+  // Group filtered skills by category for the editorial numbered rows
+  const groupedSkills = useMemo(() => {
+    const groups = {};
+    filteredSkills.forEach((skill) => {
+      const cat = getSkillCategory(skill);
+      if (!groups[cat]) groups[cat] = [];
+      groups[cat].push(skill);
+    });
+    return Object.entries(groups);
+  }, [filteredSkills]);
 
-        {/* Interactive Sliding-Pill Category Filter Bar */}
-        <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-1.5 rounded-2xl sm:rounded-full border border-white/10 bg-white/[0.03] p-1.5 backdrop-blur-xl">
+  return (
+    <section
+      id="skills"
+      className="relative z-10 overflow-x-hidden bg-[#F7F6F2] px-4 py-14 text-zinc-950 sm:px-8 sm:py-20 lg:px-12"
+    >
+      {/* Editorial Vertical Grid Lines */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 grid grid-cols-2 lg:grid-cols-4"
+      >
+        <div className="border-r border-zinc-950/[0.06]" />
+        <div className="border-r border-zinc-950/[0.06]" />
+        <div className="hidden border-r border-zinc-950/[0.06] lg:block" />
+        <div className="hidden lg:block" />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[1320px]">
+        {/* Compact Editorial Header */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          custom={0}
+          className="mb-8 border-b border-zinc-950/10 pb-6 sm:mb-10 sm:pb-8"
+        >
+          <p className="mb-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#E85D2A]">
+            02 / Skills &amp; Stack
+          </p>
+          <h2 className="font-display text-2xl font-black uppercase leading-[1.08] tracking-tight text-zinc-950 sm:text-4xl lg:text-[2.75rem]">
+            TECHNICAL <span className="text-[#E85D2A]">EXPERTISE</span>
+          </h2>
+        </motion.div>
+
+        {/* Interactive Category Filter Bar */}
+        <div className="mb-8 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-zinc-950/10 bg-white p-1.5 shadow-sm">
             {categories.map((category) => {
               const isActive = activeCategory === category;
               return (
@@ -192,17 +123,17 @@ export function Skills() {
                   key={category}
                   type="button"
                   onClick={() => setActiveCategory(category)}
-                  className={`relative rounded-xl sm:rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-colors duration-200 ${
+                  className={`relative rounded-xl px-3.5 py-1.5 text-xs font-bold tracking-wide transition-colors duration-200 ${
                     isActive
-                      ? "text-cyan-100"
-                      : "text-white/60 hover:text-white"
+                      ? "text-white"
+                      : "text-zinc-600 hover:text-zinc-950"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="skills-filter-pill"
                       transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-xl sm:rounded-full border border-cyan-300/35 bg-gradient-to-r from-cyan-400/20 to-indigo-400/20 shadow-[0_0_16px_rgba(34,211,238,0.22)]"
+                      className="absolute inset-0 -z-10 rounded-xl bg-[#E85D2A] shadow-sm"
                     />
                   )}
                   {category}
@@ -211,36 +142,113 @@ export function Skills() {
             })}
           </div>
 
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-white/65">
-            <Layers size={12} className="text-cyan-300" />
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-zinc-950/10 bg-white px-3.5 py-1.5 font-mono text-[11px] font-semibold text-zinc-600 shadow-sm">
+            <Layers size={13} className="text-[#E85D2A]" />
             <span>
-              Showing{" "}
-              <strong className="text-cyan-200">{filteredSkills.length}</strong>{" "}
+              <strong className="text-zinc-950">{filteredSkills.length}</strong>{" "}
               of {skills.length} skills
             </span>
           </div>
         </div>
 
-        {/* Responsive Bento Skill Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
-        >
+        {/* Video-Style Numbered Editorial Rows */}
+        <div className="divide-y divide-zinc-950/10 border-t border-b border-zinc-950/10">
           <AnimatePresence mode="popLayout">
-            {filteredSkills.map((skill, index) => (
-              <SkillCard key={skill.name} skill={skill} index={index} />
-            ))}
+            {groupedSkills.map(([category, items], groupIndex) => {
+              const rowNumber = String(groupIndex + 1).padStart(3, "0");
+              return (
+                <motion.div
+                  key={category}
+                  layout
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="grid grid-cols-1 gap-6 py-7 sm:py-9 lg:grid-cols-12 lg:items-start lg:gap-8"
+                >
+                  {/* Left: Number + Category Heading */}
+                  <div className="lg:col-span-4">
+                    <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#E85D2A]">
+                      {rowNumber}
+                    </span>
+                    <h3 className="mt-1 font-display text-xl font-black uppercase tracking-tight text-zinc-950 sm:text-2xl">
+                      {category}
+                    </h3>
+                    <p className="mt-1 text-xs font-medium text-zinc-500">
+                      {items.length}{" "}
+                      {items.length === 1 ? "technology" : "technologies"}
+                    </p>
+                  </div>
+
+                  {/* Right: Clean Responsive Skill Cards Grid */}
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-8">
+                    {items.map((skill, index) => {
+                      const { name, level, icon: Icon } = skill;
+                      const tier = getProficiencyTier(level);
+                      return (
+                        <motion.div
+                          key={name}
+                          initial={{ opacity: 0, y: 12 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true, amount: 0.1 }}
+                          transition={{
+                            duration: 0.4,
+                            delay: Math.min(index * 0.04, 0.2),
+                          }}
+                          className="group rounded-2xl border border-zinc-950/10 bg-white p-4 shadow-[0_6px_18px_rgba(24,24,27,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E85D2A] hover:shadow-[0_12px_26px_rgba(232,93,42,0.1)]"
+                        >
+                          <div className="flex items-center justify-between gap-3">
+                            <div className="flex min-w-0 items-center gap-3">
+                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-950 text-white transition-colors duration-300 group-hover:bg-[#E85D2A]">
+                                <Icon size={18} />
+                              </div>
+                              <div className="min-w-0">
+                                <h4 className="truncate font-display text-sm font-bold text-zinc-950">
+                                  {name}
+                                </h4>
+                                <p className="text-[11px] font-medium text-zinc-500">
+                                  {tier}
+                                </p>
+                              </div>
+                            </div>
+
+                            <span className="shrink-0 font-mono text-xs font-bold text-[#E85D2A]">
+                              {level}%
+                            </span>
+                          </div>
+
+                          {/* Minimal Orange Progress Bar */}
+                          <div className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-950/[0.07]">
+                            <motion.div
+                              initial={{ width: 0 }}
+                              whileInView={{ width: `${level}%` }}
+                              viewport={{ once: true, amount: 0.1 }}
+                              transition={{
+                                duration: 0.8,
+                                delay: 0.08 + Math.min(index * 0.03, 0.2),
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
+                              className="h-full rounded-full bg-[#E85D2A]"
+                            />
+                          </div>
+                        </motion.div>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              );
+            })}
           </AnimatePresence>
-        </motion.div>
+        </div>
 
         {/* Bottom Subtle Stack Note */}
         <div className="mt-8 flex items-center justify-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.02] px-4 py-1.5 text-[11px] font-mono text-white/45">
-            <Sparkles size={12} className="text-cyan-300/80" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-zinc-950/10 bg-white px-4 py-1.5 font-mono text-[11px] font-medium text-zinc-600 shadow-sm">
+            <Sparkles size={12} className="text-[#E85D2A]" />
             Continuously expanding into TypeScript, Next.js &amp; Cloud Deployment
           </span>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }
