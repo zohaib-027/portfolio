@@ -34,9 +34,12 @@ const fadeUp = {
   }),
 };
 
-function ProjectCard({ project, index, isFeatured }) {
+function ProjectCard({ project, index }) {
   const category = getProjectCategory(project);
   const projectNumber = String(index + 1).padStart(2, "0");
+  const techList = project.tech || [];
+  const visibleTech = techList.slice(0, 3);
+  const extraCount = techList.length - visibleTech.length;
 
   return (
     <motion.article
@@ -46,26 +49,16 @@ function ProjectCard({ project, index, isFeatured }) {
       exit={{ opacity: 0, scale: 0.96 }}
       viewport={{ once: true, amount: 0.08 }}
       transition={{
-        duration: 0.5,
-        delay: Math.min(index * 0.06, 0.24),
+        duration: 0.45,
+        delay: Math.min(index * 0.05, 0.25),
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={`group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-zinc-950/10 bg-white/95 p-4 shadow-[0_10px_30px_rgba(24,24,27,0.04)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#E85D2A] hover:shadow-[0_16px_40px_rgba(232,93,42,0.12)] sm:p-5 ${
-        isFeatured ? "lg:col-span-2" : ""
-      }`}
+      className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-zinc-950/10 bg-white/95 p-3.5 shadow-[0_8px_24px_rgba(24,24,27,0.04)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#E85D2A] hover:shadow-[0_14px_34px_rgba(232,93,42,0.12)] sm:p-4"
     >
-      <div
-        className={`flex h-full flex-col ${
-          isFeatured ? "lg:grid lg:grid-cols-12 lg:items-center lg:gap-7" : ""
-        }`}
-      >
-        {/* Clean Editorial Image Frame */}
-        <div
-          className={`relative overflow-hidden rounded-xl border border-zinc-950/10 bg-zinc-100 ${
-            isFeatured ? "mb-4 lg:col-span-7 lg:mb-0" : "mb-4"
-          }`}
-        >
-          <div className="relative aspect-[16/10] w-full overflow-hidden">
+      <div>
+        {/* Compact Editorial Image Frame */}
+        <div className="relative mb-3.5 overflow-hidden rounded-xl border border-zinc-950/10 bg-zinc-100">
+          <div className="relative aspect-[16/9] w-full overflow-hidden">
             {project.image ? (
               <img
                 src={project.image}
@@ -74,19 +67,19 @@ function ProjectCard({ project, index, isFeatured }) {
                 className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
               />
             ) : (
-              <div className="flex h-full w-full flex-col justify-between bg-zinc-950 p-5 text-white">
-                <span className="inline-flex w-fit rounded-full bg-[#E85D2A] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
-                  {project.tech?.[0] || "Project"}
+              <div className="flex h-full w-full flex-col justify-between bg-zinc-950 p-4 text-white">
+                <span className="inline-flex w-fit rounded-full bg-[#E85D2A] px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-white">
+                  {techList[0] || "Project"}
                 </span>
-                <p className="font-display text-xl font-black tracking-tight">
+                <p className="font-display text-lg font-black tracking-tight">
                   {project.title}
                 </p>
               </div>
             )}
 
             {/* Minimal Top-Left Number Tag */}
-            <span className="absolute left-3 top-3 rounded-full bg-zinc-950/85 px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider text-white backdrop-blur-sm">
-              {isFeatured ? `FEATURED • ${projectNumber}` : projectNumber}
+            <span className="absolute left-2.5 top-2.5 rounded-full bg-zinc-950/85 px-2 py-0.5 font-mono text-[9.5px] font-bold tracking-wider text-white backdrop-blur-sm">
+              {projectNumber}
             </span>
 
             {/* Quick Top-Right Link Trigger */}
@@ -96,73 +89,70 @@ function ProjectCard({ project, index, isFeatured }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`Open ${project.title}`}
-                className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-zinc-950 shadow-md transition-all duration-300 hover:bg-[#E85D2A] hover:text-white"
+                className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white text-zinc-950 shadow-sm transition-all duration-300 hover:bg-[#E85D2A] hover:text-white"
               >
-                <ArrowUpRight size={15} />
+                <ArrowUpRight size={14} />
               </a>
             )}
           </div>
         </div>
 
         {/* Project Details */}
-        <div
-          className={`flex flex-1 flex-col justify-between ${
-            isFeatured ? "lg:col-span-5 lg:py-1" : ""
-          }`}
-        >
-          <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#E85D2A]">
-              {category}
-            </p>
+        <p className="font-mono text-[9.5px] font-bold uppercase tracking-[0.2em] text-[#E85D2A]">
+          {category}
+        </p>
 
-            <h3 className="mt-1 font-display text-lg font-black leading-snug tracking-tight text-zinc-950 transition-colors group-hover:text-[#E85D2A] sm:text-xl">
-              {project.title}
-            </h3>
+        <h3 className="mt-1 truncate font-display text-base font-black leading-snug tracking-tight text-zinc-950 transition-colors group-hover:text-[#E85D2A] sm:text-lg">
+          {project.title}
+        </h3>
 
-            <p className="mt-2 text-xs leading-relaxed text-zinc-600 sm:text-sm">
-              {project.description}
-            </p>
+        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-zinc-600">
+          {project.description}
+        </p>
 
-            {/* Minimal Tech Pills */}
-            <div className="mt-4 flex flex-wrap items-center gap-1.5">
-              {(project.tech || []).map((item) => (
-                <span
-                  key={item}
-                  className="rounded-lg border border-zinc-950/10 bg-[#F7F6F2] px-2.5 py-1 text-[10px] font-semibold text-zinc-700 sm:text-[11px]"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-zinc-950/10 pt-4">
-            {project.demoUrl && (
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#E85D2A] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#cf4f20] sm:flex-none"
-              >
-                <ExternalLink size={13} />
-                <span>Live Demo</span>
-              </a>
-            )}
-
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-zinc-950/15 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-800 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E85D2A] hover:text-[#E85D2A] sm:flex-none"
-              >
-                <Github size={13} />
-                <span>Code</span>
-              </a>
-            )}
-          </div>
+        {/* Compact Tech Pills */}
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          {visibleTech.map((item) => (
+            <span
+              key={item}
+              className="rounded-md border border-zinc-950/10 bg-[#F7F6F2] px-2 py-0.5 text-[10px] font-semibold text-zinc-700"
+            >
+              {item}
+            </span>
+          ))}
+          {extraCount > 0 && (
+            <span className="rounded-md border border-[#E85D2A]/20 bg-[#E85D2A]/[0.06] px-2 py-0.5 font-mono text-[10px] font-bold text-[#C84A1B]">
+              +{extraCount}
+            </span>
+          )}
         </div>
+      </div>
+
+      {/* Compact Action Buttons */}
+      <div className="mt-4 flex items-center gap-2 border-t border-zinc-950/10 pt-3">
+        {project.demoUrl && (
+          <a
+            href={project.demoUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#E85D2A] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#cf4f20]"
+          >
+            <ExternalLink size={12} />
+            <span>Live</span>
+          </a>
+        )}
+
+        {project.githubUrl && (
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-zinc-950/15 bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-800 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E85D2A] hover:text-[#E85D2A]"
+          >
+            <Github size={12} />
+            <span>Code</span>
+          </a>
+        )}
       </div>
     </motion.article>
   );
@@ -245,11 +235,6 @@ export function Projects() {
       (project) => getProjectCategory(project) === activeTab
     );
   }, [activeTab]);
-
-  const hasOddFeatured =
-    activeTab === "All" &&
-    filteredProjects.length > 1 &&
-    filteredProjects.length % 2 === 1;
 
   return (
     <section
@@ -427,10 +412,10 @@ export function Projects() {
           </span>
         </div>
 
-        {/* Responsive Editorial Grid */}
+        {/* Compact Responsive 3-Column Editorial Grid */}
         <motion.div
           layout
-          className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (
@@ -438,7 +423,6 @@ export function Projects() {
                 key={project.title}
                 project={project}
                 index={index}
-                isFeatured={hasOddFeatured && index === 0}
               />
             ))}
           </AnimatePresence>
