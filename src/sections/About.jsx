@@ -6,7 +6,16 @@ import {
   useTransform,
   useMotionTemplate,
 } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, Code2, Cpu, Globe } from "lucide-react";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Code2,
+  Cpu,
+  Globe,
+  MapPin,
+  ShieldCheck,
+  Languages,
+} from "lucide-react";
 import { stats } from "../data";
 
 const coreHighlights = [
@@ -14,20 +23,26 @@ const coreHighlights = [
     index: "01",
     icon: Code2,
     title: "Frontend Architecture",
-    detail: "React, Tailwind CSS & Framer Motion",
+    detail: "React.js, HTML5, CSS3, Tailwind CSS & Responsive UI",
   },
   {
     index: "02",
     icon: Cpu,
-    title: "Full-Stack Systems",
-    detail: "Node.js, Express, MongoDB & REST APIs",
+    title: "Full-Stack & Auth",
+    detail: "Node.js, Express, MongoDB, MySQL, REST APIs & JWT",
   },
   {
     index: "03",
-    icon: Globe,
-    title: "Industry Experience",
-    detail: "Full Stack @ Aasitech & Intern @ Septem Systems",
+    icon: ShieldCheck,
+    title: "CS Core & Experience",
+    detail: "OOP, DSA, Git • Aasitech, Septem Systems & Progree",
   },
+];
+
+const quickMeta = [
+  { icon: MapPin, text: "Gujrat, Punjab, Pakistan" },
+  { icon: Globe, text: "BS Software Engineering (2022–2026)" },
+  { icon: Languages, text: "Urdu (Native) • English (Professional)" },
 ];
 
 const fadeUp = {
@@ -35,25 +50,67 @@ const fadeUp = {
   visible: (delay = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] },
   }),
 };
+
+// Interactive 3D Tilt Wrapper for Cards
+function Tilt3DCard({ children, className = "", canTrack = true }) {
+  const cardRef = useRef(null);
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+
+  const smX = useSpring(mx, { stiffness: 180, damping: 24, mass: 0.4 });
+  const smY = useSpring(my, { stiffness: 180, damping: 24, mass: 0.4 });
+
+  const rotX = useTransform(smY, [-0.5, 0.5], [5, -5]);
+  const rotY = useTransform(smX, [-0.5, 0.5], [-5, 5]);
+
+  const handleMove = (e) => {
+    if (!canTrack || !cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    mx.set((e.clientX - rect.left) / rect.width - 0.5);
+    my.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleLeave = () => {
+    mx.set(0);
+    my.set(0);
+  };
+
+  return (
+    <motion.div
+      ref={cardRef}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+      style={
+        canTrack
+          ? {
+              rotateX: rotX,
+              rotateY: rotY,
+              transformStyle: "preserve-3d",
+            }
+          : undefined
+      }
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 export function About() {
   const [canTrackPointer, setCanTrackPointer] = useState(false);
   const sectionRef = useRef(null);
 
-  // Normalized mouse coordinates (-1 to 1) & % coordinates for spotlight
   const normX = useMotionValue(0);
   const normY = useMotionValue(0);
   const mousePxX = useMotionValue(50);
   const mousePxY = useMotionValue(50);
 
-  // Smooth spring physics for natural 3D parallax
   const smoothX = useSpring(normX, { stiffness: 110, damping: 24, mass: 0.5 });
   const smoothY = useSpring(normY, { stiffness: 110, damping: 24, mass: 0.5 });
 
-  // Multi-depth 3D parallax transforms
   const gridRotateX = useTransform(smoothY, [-1, 1], [66, 58]);
   const gridX = useTransform(smoothX, [-1, 1], [-16, 16]);
 
@@ -69,7 +126,6 @@ export function About() {
   const shape3X = useTransform(smoothX, [-1, 1], [-16, 16]);
   const shape3Y = useTransform(smoothY, [-1, 1], [18, -18]);
 
-  // Interactive Orange Cursor Spotlight
   const cursorSpotlight = useMotionTemplate`radial-gradient(500px circle at ${mousePxX}% ${mousePxY}%, rgba(232, 93, 42, 0.14), rgba(232, 93, 42, 0.035) 42%, transparent 72%)`;
 
   useEffect(() => {
@@ -152,12 +208,11 @@ export function About() {
         />
       </div>
 
-      {/* Floating 3D Geometric Scene (Background Layer) */}
+      {/* Floating 3D Geometric Scene */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[2] overflow-hidden [transform-style:preserve-3d]"
       >
-        {/* 3D Wireframe Rotating Cube (Top-Right) */}
         <motion.div
           style={
             canTrackPointer
@@ -179,7 +234,6 @@ export function About() {
           <div className="absolute inset-0 rounded-2xl border border-zinc-950/10 [transform:rotateX(-90deg)_translateZ(48px)] lg:[transform:rotateX(-90deg)_translateZ(64px)]" />
         </motion.div>
 
-        {/* 3D Tilting Double Orbital Rings (Bottom-Left) */}
         <motion.div
           style={
             canTrackPointer
@@ -210,15 +264,13 @@ export function About() {
           </motion.div>
         </motion.div>
 
-        {/* Floating Glassy Orange Slab (Mid-Right) */}
         <motion.div
           style={canTrackPointer ? { x: shape3X, y: shape3Y } : undefined}
           animate={{ y: [0, -12, 0], rotate: [10, 16, 10] }}
           transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-[14%] right-[4%] hidden h-14 w-14 rounded-2xl border border-[#E85D2A]/30 bg-gradient-to-br from-[#E85D2A]/15 via-white/40 to-transparent shadow-[0_12px_26px_rgba(232,93,42,0.12)] backdrop-blur-sm sm:block lg:h-18 lg:w-18"
+          className="absolute bottom-[14%] right-[4%] hidden h-14 w-14 rounded-2xl border border-[#E85D2A]/30 bg-gradient-to-br from-[#E85D2A]/15 via-white/40 to-transparent shadow-[0_12px_26px_rgba(232,93,42,0.12)] backdrop-blur-sm sm:block lg:h-16 lg:w-16"
         />
 
-        {/* Floating Solid Orange Sphere Dot (Top-Left) */}
         <motion.div
           style={canTrackPointer ? { x: shape2X, y: shape1Y } : undefined}
           animate={{ y: [0, 10, 0] }}
@@ -228,7 +280,7 @@ export function About() {
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1320px]">
-        {/* Editorial Header Row (Compact Two-Tone Style) */}
+        {/* Editorial Header */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -240,7 +292,13 @@ export function About() {
           <p className="mb-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#E85D2A]">
             01 / About Me
           </p>
-          <h2 className="font-display text-2xl font-black uppercase leading-[1.08] tracking-tight text-zinc-950 sm:text-4xl lg:text-[2.75rem]">
+          <h2
+            style={{
+              textShadow:
+                "0 1px 0 rgba(24,24,27,0.08), 0 8px 20px rgba(24,24,27,0.06)",
+            }}
+            className="font-display text-2xl font-black uppercase leading-[1.08] tracking-tight text-zinc-950 sm:text-4xl lg:text-[2.75rem]"
+          >
             MY IMPACT THROUGH{" "}
             <span className="text-[#E85D2A]">FULL-STACK CODE</span>
           </h2>
@@ -248,46 +306,68 @@ export function About() {
 
         {/* Main Responsive Grid */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
-          {/* Left Column: Clean Narrative (No Photo) + 3 Pillars */}
-          <div className="flex flex-col gap-5 lg:col-span-7">
+          {/* Left Column: 3D Tilt Bio Card + 3 Core Pillars */}
+          <div className="flex flex-col gap-5 lg:col-span-7 [perspective:1000px]">
             <motion.div
               variants={fadeUp}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.1 }}
               custom={0.08}
-              className="rounded-2xl border border-zinc-950/10 bg-white/95 p-5 shadow-[0_14px_35px_rgba(24,24,27,0.05)] backdrop-blur-sm sm:p-7"
             >
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#E85D2A]/25 bg-[#E85D2A]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#C84A1B]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#E85D2A]" />
-                BS Software Engineering
-              </div>
+              <Tilt3DCard
+                canTrack={canTrackPointer}
+                className="group relative rounded-2xl border border-zinc-950/10 bg-white/95 p-5 shadow-[0_16px_40px_rgba(24,24,27,0.06)] backdrop-blur-sm transition-colors duration-300 hover:border-[#E85D2A]/60 sm:p-7"
+              >
+                <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#E85D2A]/25 bg-[#E85D2A]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#C84A1B] [transform:translateZ(20px)]">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#E85D2A]" />
+                  Full Stack &amp; MERN Developer
+                </div>
 
-              <h3 className="font-display text-xl font-extrabold leading-snug text-zinc-950 sm:text-2xl">
-                Bridging clean UI/UX with{" "}
-                <span className="text-[#E85D2A]">scalable MERN systems.</span>
-              </h3>
+                <h3 className="font-display text-xl font-extrabold leading-snug text-zinc-950 [transform:translateZ(28px)] sm:text-2xl">
+                  Bridging clean UI/UX with{" "}
+                  <span className="text-[#E85D2A]">scalable MERN systems.</span>
+                </h3>
 
-              <p className="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-[15px]">
-                I&apos;m a{" "}
-                <span className="font-semibold text-zinc-950">
-                  Software Engineering graduate
-                </span>{" "}
-                from the University of Gujrat, currently working as a{" "}
-                <span className="font-semibold text-zinc-950">
-                  Full Stack Developer at Aasitech
-                </span>{" "}
-                and{" "}
-                <span className="font-semibold text-zinc-950">
-                  Frontend Developer Intern at Septem Systems
-                </span>
-                . Backed by HackerRank certifications in Software Engineering
-                &amp; Node.js, I turn complex workflows into fast, reliable web
-                applications.
-              </p>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-600 [transform:translateZ(16px)] sm:text-[15px]">
+                  I&apos;m a{" "}
+                  <span className="font-semibold text-zinc-950">
+                    Software Engineering graduate
+                  </span>{" "}
+                  from the University of Gujrat, currently working as a{" "}
+                  <span className="font-semibold text-zinc-950">
+                    Full Stack Developer at Aasitech
+                  </span>{" "}
+                  and{" "}
+                  <span className="font-semibold text-zinc-950">
+                    Frontend Developer Intern at Septem Systems
+                  </span>
+                  . Comfortable working from{" "}
+                  <span className="font-semibold text-zinc-950">
+                    database schema design, RESTful APIs &amp; JWT auth
+                  </span>{" "}
+                  to responsive front-end interfaces, backed by HackerRank
+                  certifications (Software Engineer &amp; Node.js) and a
+                  virtual internship certificate from{" "}
+                  <span className="font-semibold text-zinc-950">Progree</span>.
+                </p>
+
+                {/* Resume Meta Strip */}
+                <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-zinc-950/10 pt-4 [transform:translateZ(14px)]">
+                  {quickMeta.map(({ icon: Icon, text }) => (
+                    <span
+                      key={text}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-zinc-950/10 bg-[#F7F6F2] px-3 py-1 font-mono text-[10px] font-semibold text-zinc-700 sm:text-[11px]"
+                    >
+                      <Icon size={12} className="text-[#E85D2A]" />
+                      {text}
+                    </span>
+                  ))}
+                </div>
+              </Tilt3DCard>
             </motion.div>
 
-            {/* 3 Numbered Core Pillars */}
+            {/* 3 Numbered 3D Core Pillars */}
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
               {coreHighlights.map(({ index, icon: Icon, title, detail }, i) => (
                 <motion.div
@@ -297,29 +377,33 @@ export function About() {
                   whileInView="visible"
                   viewport={{ once: true, amount: 0.1 }}
                   custom={0.14 + i * 0.06}
-                  className="group rounded-2xl border border-zinc-950/10 bg-white/95 p-4 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E85D2A] hover:shadow-[0_12px_26px_rgba(232,93,42,0.1)]"
                 >
-                  <div className="mb-3 flex items-center justify-between">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E85D2A]/10 text-[#E85D2A] transition-colors group-hover:bg-[#E85D2A] group-hover:text-white">
-                      <Icon size={16} />
+                  <Tilt3DCard
+                    canTrack={canTrackPointer}
+                    className="group h-full rounded-2xl border border-zinc-950/10 bg-white/95 p-4 shadow-[0_10px_24px_rgba(24,24,27,0.04)] backdrop-blur-sm transition-all duration-300 hover:border-[#E85D2A] hover:shadow-[0_14px_30px_rgba(232,93,42,0.12)]"
+                  >
+                    <div className="mb-3 flex items-center justify-between">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E85D2A]/10 text-[#E85D2A] transition-colors group-hover:bg-[#E85D2A] group-hover:text-white">
+                        <Icon size={16} />
+                      </div>
+                      <span className="font-mono text-[11px] font-bold tracking-widest text-zinc-400 group-hover:text-[#E85D2A]">
+                        {index}
+                      </span>
                     </div>
-                    <span className="font-mono text-[11px] font-bold tracking-widest text-zinc-400 group-hover:text-[#E85D2A]">
-                      {index}
-                    </span>
-                  </div>
-                  <p className="font-display text-sm font-bold text-zinc-950">
-                    {title}
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-zinc-600">
-                    {detail}
-                  </p>
+                    <p className="font-display text-sm font-bold text-zinc-950">
+                      {title}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-zinc-600">
+                      {detail}
+                    </p>
+                  </Tilt3DCard>
                 </motion.div>
               ))}
             </div>
           </div>
 
-          {/* Right Column: Compact Editorial Stat Cards */}
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+          {/* Right Column: Compact 3D Tilt Stat Cards */}
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 [perspective:1000px]">
             {stats.map(({ label, value, icon: Icon }, index) => (
               <motion.div
                 key={label}
@@ -328,26 +412,33 @@ export function About() {
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.1 }}
                 custom={0.1 + index * 0.07}
-                className="group flex items-center justify-between gap-3 rounded-2xl border border-zinc-950/10 bg-white/95 p-4 shadow-[0_10px_24px_rgba(24,24,27,0.04)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E85D2A] hover:shadow-[0_14px_32px_rgba(232,93,42,0.12)] sm:p-5"
               >
-                <div className="flex min-w-0 items-center gap-3.5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-zinc-950 text-white transition-colors duration-300 group-hover:bg-[#E85D2A]">
-                    <Icon size={19} />
+                <Tilt3DCard
+                  canTrack={canTrackPointer}
+                  className="group flex items-center justify-between gap-3 rounded-2xl border border-zinc-950/10 bg-white/95 p-4 shadow-[0_10px_24px_rgba(24,24,27,0.04)] backdrop-blur-sm transition-all duration-300 hover:border-[#E85D2A] hover:shadow-[0_16px_34px_rgba(232,93,42,0.14)] sm:p-5"
+                >
+                  <div className="flex min-w-0 items-center gap-3.5">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-zinc-950 text-white shadow-sm transition-colors duration-300 group-hover:bg-[#E85D2A]">
+                      <Icon size={19} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-display text-2xl font-black tracking-tight text-zinc-950 sm:text-3xl">
+                        {value}
+                      </p>
+                      <p className="mt-0.5 flex items-center gap-1.5 text-xs font-semibold text-zinc-600">
+                        <CheckCircle2
+                          size={13}
+                          className="shrink-0 text-[#E85D2A]"
+                        />
+                        <span className="break-words">{label}</span>
+                      </p>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <p className="font-display text-2xl font-black tracking-tight text-zinc-950 sm:text-3xl">
-                      {value}
-                    </p>
-                    <p className="mt-0.5 flex items-center gap-1.5 text-xs font-semibold text-zinc-600">
-                      <CheckCircle2 size={13} className="shrink-0 text-[#E85D2A]" />
-                      <span className="break-words">{label}</span>
-                    </p>
-                  </div>
-                </div>
 
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-zinc-950/10 bg-[#F7F6F2] text-zinc-500 transition-all duration-300 group-hover:border-[#E85D2A] group-hover:bg-[#E85D2A] group-hover:text-white">
-                  <ArrowUpRight size={14} />
-                </div>
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-zinc-950/10 bg-[#F7F6F2] text-zinc-500 transition-all duration-300 group-hover:border-[#E85D2A] group-hover:bg-[#E85D2A] group-hover:text-white">
+                    <ArrowUpRight size={14} />
+                  </div>
+                </Tilt3DCard>
               </motion.div>
             ))}
           </div>
