@@ -357,7 +357,7 @@ export function Skills() {
                     </p>
                   </div>
 
-                  {/* Right: Clean Responsive Skill Cards Grid */}
+                  {/* Right: Clean Responsive Skill Cards Grid (No Percentages) */}
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-8">
                     {items.map((skill, index) => {
                       const { name, level, icon: Icon } = skill;
@@ -372,42 +372,26 @@ export function Skills() {
                             duration: 0.4,
                             delay: Math.min(index * 0.04, 0.2),
                           }}
-                          className="group rounded-2xl border border-zinc-950/10 bg-white/95 p-4 shadow-[0_6px_18px_rgba(24,24,27,0.03)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E85D2A] hover:shadow-[0_12px_26px_rgba(232,93,42,0.1)]"
+                          className="group flex items-center justify-between gap-3 rounded-2xl border border-zinc-950/10 bg-white/95 p-4 shadow-[0_6px_18px_rgba(24,24,27,0.03)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E85D2A] hover:shadow-[0_12px_26px_rgba(232,93,42,0.1)]"
                         >
-                          <div className="flex items-center justify-between gap-3">
-                            <div className="flex min-w-0 items-center gap-3">
-                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-950 text-white transition-colors duration-300 group-hover:bg-[#E85D2A]">
-                                <Icon size={18} />
-                              </div>
-                              <div className="min-w-0">
-                                <h4 className="truncate font-display text-sm font-bold text-zinc-950">
-                                  {name}
-                                </h4>
-                                <p className="text-[11px] font-medium text-zinc-500">
-                                  {tier}
-                                </p>
-                              </div>
+                          <div className="flex min-w-0 items-center gap-3">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-950 text-white shadow-sm transition-colors duration-300 group-hover:bg-[#E85D2A]">
+                              <Icon size={18} />
                             </div>
-
-                            <span className="shrink-0 font-mono text-xs font-bold text-[#E85D2A]">
-                              {level}%
-                            </span>
+                            <div className="min-w-0">
+                              <h4 className="truncate font-display text-sm font-bold text-zinc-950 transition-colors group-hover:text-[#E85D2A]">
+                                {name}
+                              </h4>
+                              <p className="text-[11px] font-medium text-zinc-500">
+                                {category}
+                              </p>
+                            </div>
                           </div>
 
-                          {/* Minimal Orange Progress Bar */}
-                          <div className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-950/[0.07]">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              whileInView={{ width: `${level}%` }}
-                              viewport={{ once: true, amount: 0.1 }}
-                              transition={{
-                                duration: 0.8,
-                                delay: 0.08 + Math.min(index * 0.03, 0.2),
-                                ease: [0.22, 1, 0.36, 1],
-                              }}
-                              className="h-full rounded-full bg-[#E85D2A]"
-                            />
-                          </div>
+                          {/* Clean Tier Pill Badge */}
+                          <span className="shrink-0 rounded-full border border-[#E85D2A]/20 bg-[#E85D2A]/[0.07] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#C84A1B] transition-colors duration-300 group-hover:border-[#E85D2A] group-hover:bg-[#E85D2A] group-hover:text-white">
+                            {tier}
+                          </span>
                         </motion.div>
                       );
                     })}
