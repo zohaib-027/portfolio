@@ -14,78 +14,253 @@ const AI_AVATAR =
 
 const QUICK_PROMPTS = ["Projects", "Skills", "Experience", "Contact"];
 
-// Custom 3D-styled mini robot launcher icon (SVG)
-function Robot3DIcon() {
+// Full-Body 3D Animated AI Robot Companion
+function Robot3DFullBody({ hovered }) {
   return (
-    <svg
-      viewBox="0 0 64 64"
-      className="h-10 w-10 drop-shadow-[0_6px_10px_rgba(24,24,27,0.35)] sm:h-11 sm:w-11"
-      fill="none"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="botBody" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="60%" stopColor="#E6E3DA" />
-          <stop offset="100%" stopColor="#C9C5B9" />
-        </linearGradient>
-        <linearGradient id="botVisor" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#27272A" />
-          <stop offset="100%" stopColor="#09090B" />
-        </linearGradient>
-        <linearGradient id="botOrange" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FF8A58" />
-          <stop offset="100%" stopColor="#E85D2A" />
-        </linearGradient>
-      </defs>
+    <div className="relative flex flex-col items-center justify-end">
+      {/* Main Floating Body */}
+      <motion.svg
+        viewBox="0 0 110 140"
+        className="h-24 w-20 overflow-visible drop-shadow-[0_12px_18px_rgba(24,24,27,0.28)] sm:h-28 sm:w-24"
+        fill="none"
+        aria-hidden="true"
+        animate={{
+          y: [0, -7, 0],
+          rotate: hovered ? [0, -3, 3, 0] : [0, 1.5, -1.5, 0],
+        }}
+        transition={{
+          y: { duration: 2.8, repeat: Infinity, ease: "easeInOut" },
+          rotate: {
+            duration: hovered ? 0.9 : 4.5,
+            repeat: Infinity,
+            ease: "easeInOut",
+          },
+        }}
+      >
+        <defs>
+          <linearGradient id="armorWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="55%" stopColor="#EAE7DE" />
+            <stop offset="100%" stopColor="#C4BFB2" />
+          </linearGradient>
+          <linearGradient id="armorDark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#3F3F46" />
+            <stop offset="100%" stopColor="#09090B" />
+          </linearGradient>
+          <linearGradient id="glowOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FF966B" />
+            <stop offset="50%" stopColor="#E85D2A" />
+            <stop offset="100%" stopColor="#B83D12" />
+          </linearGradient>
+          <radialGradient id="thrusterGlow" cx="50%" cy="0%" r="100%">
+            <stop offset="0%" stopColor="#FF8A58" stopOpacity="0.9" />
+            <stop offset="60%" stopColor="#E85D2A" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#E85D2A" stopOpacity="0" />
+          </radialGradient>
+        </defs>
 
-      {/* Antenna */}
-      <rect x="30" y="6" width="4" height="10" rx="2" fill="#27272A" />
-      <circle cx="32" cy="6" r="4" fill="url(#botOrange)" />
+        {/* Thruster Glow Under Feet */}
+        <motion.ellipse
+          cx="55"
+          cy="122"
+          rx="18"
+          ry="10"
+          fill="url(#thrusterGlow)"
+          animate={{ opacity: [0.55, 0.95, 0.55], scaleX: [0.9, 1.12, 0.9] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+          style={{ transformOrigin: "55px 122px" }}
+        />
 
-      {/* Side Ear Pods */}
-      <rect x="6" y="25" width="7" height="16" rx="3.5" fill="url(#botOrange)" />
-      <rect x="51" y="25" width="7" height="16" rx="3.5" fill="url(#botOrange)" />
+        {/* === LEGS & BOOTS === */}
+        <g>
+          {/* Left Leg */}
+          <rect x="38" y="96" width="12" height="15" rx="5" fill="url(#armorDark)" />
+          <rect
+            x="34"
+            y="107"
+            width="18"
+            height="10"
+            rx="5"
+            fill="url(#armorWhite)"
+            stroke="#18181B"
+            strokeWidth="1.5"
+          />
+          <rect x="38" y="114" width="10" height="3" rx="1.5" fill="#E85D2A" />
 
-      {/* 3D Robot Head / Helmet */}
-      <rect
-        x="11"
-        y="15"
-        width="42"
-        height="34"
-        rx="12"
-        fill="url(#botBody)"
-        stroke="#18181B"
-        strokeWidth="1.5"
+          {/* Right Leg */}
+          <rect x="60" y="96" width="12" height="15" rx="5" fill="url(#armorDark)" />
+          <rect
+            x="58"
+            y="107"
+            width="18"
+            height="10"
+            rx="5"
+            fill="url(#armorWhite)"
+            stroke="#18181B"
+            strokeWidth="1.5"
+          />
+          <rect x="62" y="114" width="10" height="3" rx="1.5" fill="#E85D2A" />
+        </g>
+
+        {/* === LEFT ARM (Subtle Sway) === */}
+        <motion.g
+          animate={{ rotate: [0, 6, 0, -4, 0] }}
+          transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+          style={{ transformOrigin: "30px 64px" }}
+        >
+          <circle cx="29" cy="64" r="6" fill="url(#armorDark)" />
+          <rect
+            x="17"
+            y="64"
+            width="12"
+            height="24"
+            rx="6"
+            transform="rotate(14 17 64)"
+            fill="url(#armorWhite)"
+            stroke="#18181B"
+            strokeWidth="1.5"
+          />
+          <circle cx="17" cy="90" r="5" fill="url(#glowOrange)" stroke="#18181B" strokeWidth="1.2" />
+        </motion.g>
+
+        {/* === RIGHT ARM (Waves on Hover / Idle) === */}
+        <motion.g
+          animate={
+            hovered
+              ? { rotate: [-45, -80, -45, -80, -45] }
+              : { rotate: [-12, -26, -12] }
+          }
+          transition={{
+            duration: hovered ? 1.1 : 2.8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          style={{ transformOrigin: "81px 64px" }}
+        >
+          <circle cx="81" cy="64" r="6" fill="url(#armorDark)" />
+          <rect
+            x="81"
+            y="64"
+            width="12"
+            height="24"
+            rx="6"
+            transform="rotate(-18 81 64)"
+            fill="url(#armorWhite)"
+            stroke="#18181B"
+            strokeWidth="1.5"
+          />
+          <circle cx="94" cy="88" r="5" fill="url(#glowOrange)" stroke="#18181B" strokeWidth="1.2" />
+        </motion.g>
+
+        {/* === TORSO / CHEST === */}
+        <g>
+          {/* Hip / Waist Joint */}
+          <rect x="42" y="90" width="26" height="8" rx="4" fill="url(#armorDark)" />
+          {/* Main Chest Armor */}
+          <path
+            d="M32 60C32 54 38 52 55 52C72 52 78 54 78 60L74 88C73 92 68 94 55 94C42 94 37 92 36 88L32 60Z"
+            fill="url(#armorWhite)"
+            stroke="#18181B"
+            strokeWidth="1.6"
+          />
+          {/* Gloss Highlight */}
+          <path
+            d="M38 58C44 55 66 55 72 58"
+            stroke="#FFFFFF"
+            strokeWidth="3"
+            strokeLinecap="round"
+            opacity="0.85"
+          />
+          {/* Chest Panel */}
+          <rect x="41" y="61" width="28" height="20" rx="6" fill="url(#armorDark)" />
+          {/* Glowing Orange AI Core */}
+          <motion.circle
+            cx="55"
+            cy="71"
+            r="6"
+            fill="url(#glowOrange)"
+            animate={{ scale: [1, 1.15, 1], opacity: [0.85, 1, 0.85] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            style={{ transformOrigin: "55px 71px" }}
+          />
+          <circle cx="55" cy="71" r="2.2" fill="#FFF3EE" />
+          {/* Side Accent Strips */}
+          <rect x="35" y="70" width="4" height="10" rx="2" fill="#E85D2A" />
+          <rect x="71" y="70" width="4" height="10" rx="2" fill="#E85D2A" />
+        </g>
+
+        {/* === HEAD === */}
+        <motion.g
+          animate={{ rotate: hovered ? [0, 3, -3, 0] : [0, -2, 2, 0] }}
+          transition={{ duration: hovered ? 1.4 : 4, repeat: Infinity, ease: "easeInOut" }}
+          style={{ transformOrigin: "55px 48px" }}
+        >
+          {/* Antenna */}
+          <rect x="53" y="4" width="4" height="11" rx="2" fill="url(#armorDark)" />
+          <motion.circle
+            cx="55"
+            cy="5"
+            r="4.2"
+            fill="url(#glowOrange)"
+            animate={{ opacity: [0.7, 1, 0.7] }}
+            transition={{ duration: 1.2, repeat: Infinity }}
+          />
+
+          {/* Side Ear Pods */}
+          <rect x="21" y="25" width="7" height="16" rx="3.5" fill="url(#glowOrange)" stroke="#18181B" strokeWidth="1.2" />
+          <rect x="82" y="25" width="7" height="16" rx="3.5" fill="url(#glowOrange)" stroke="#18181B" strokeWidth="1.2" />
+
+          {/* Helmet Shell */}
+          <rect
+            x="27"
+            y="14"
+            width="56"
+            height="37"
+            rx="15"
+            fill="url(#armorWhite)"
+            stroke="#18181B"
+            strokeWidth="1.6"
+          />
+          {/* Helmet Top Specular Gloss */}
+          <path
+            d="M38 17H72C76 17 79 19 80 22C74 20 66 19.5 55 19.5C44 19.5 36 20 30 22C31 19 34 17 38 17Z"
+            fill="#FFFFFF"
+            opacity="0.9"
+          />
+
+          {/* Dark Glossy Visor */}
+          <rect x="34" y="22" width="42" height="21" rx="8" fill="url(#armorDark)" />
+
+          {/* Blinking Orange AI Eyes */}
+          <motion.g
+            animate={{ scaleY: [1, 1, 0.1, 1, 1] }}
+            transition={{ duration: 3.8, repeat: Infinity, times: [0, 0.45, 0.48, 0.52, 1] }}
+            style={{ transformOrigin: "55px 32px" }}
+          >
+            <circle cx="46" cy="31.5" r="4" fill="#E85D2A" />
+            <circle cx="47.2" cy="30.2" r="1.3" fill="#FFD9C9" />
+            <circle cx="64" cy="31.5" r="4" fill="#E85D2A" />
+            <circle cx="65.2" cy="30.2" r="1.3" fill="#FFD9C9" />
+          </motion.g>
+
+          {/* Smile / Voice Line */}
+          <path
+            d="M49 38.5C51.5 40.5 58.5 40.5 61 38.5"
+            stroke="#FF966B"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+        </motion.g>
+      </motion.svg>
+
+      {/* Breathing Ground Shadow */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ scale: [1, 0.78, 1], opacity: [0.32, 0.18, 0.32] }}
+        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+        className="h-2.5 w-14 rounded-full bg-zinc-950 blur-[4px] -mt-2"
       />
-      {/* Top Gloss Highlight */}
-      <path
-        d="M21 17H43C46.5 17 49 18.5 50 21C45 19.5 39 19 32 19C25 19 19 19.5 14 21C15 18.5 17.5 17 21 17Z"
-        fill="#FFFFFF"
-        opacity="0.85"
-      />
-
-      {/* Dark Visor Screen */}
-      <rect x="17" y="23" width="30" height="18" rx="6" fill="url(#botVisor)" />
-
-      {/* Glowing Orange Eyes */}
-      <circle cx="25.5" cy="32" r="3.2" fill="#E85D2A" />
-      <circle cx="26.4" cy="31" r="1" fill="#FFD3C2" />
-      <circle cx="38.5" cy="32" r="3.2" fill="#E85D2A" />
-      <circle cx="39.4" cy="31" r="1" fill="#FFD3C2" />
-
-      {/* Subtle Smile / Voice Bar */}
-      <path
-        d="M28 37.5C29.5 38.8 34.5 38.8 36 37.5"
-        stroke="#FF8A58"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-
-      {/* Neck Base Shadow */}
-      <rect x="24" y="49" width="16" height="5" rx="2.5" fill="#18181B" />
-      <rect x="28" y="51" width="8" height="2" rx="1" fill="#E85D2A" />
-    </svg>
+    </div>
   );
 }
 
@@ -110,7 +285,6 @@ export default function ChatWidget() {
   const inputRef = useRef(null);
   const panelRef = useRef(null);
 
-  // Normalized mouse coordinates (-1 to 1) & % for orange spotlight
   const normX = useMotionValue(0);
   const normY = useMotionValue(0);
   const mousePxX = useMotionValue(50);
@@ -119,15 +293,11 @@ export default function ChatWidget() {
   const smoothX = useSpring(normX, { stiffness: 180, damping: 24, mass: 0.4 });
   const smoothY = useSpring(normY, { stiffness: 180, damping: 24, mass: 0.4 });
 
-  // Subtle 3D tilt for the chat window
   const rotateX = useTransform(smoothY, [-1, 1], [3, -3]);
   const rotateY = useTransform(smoothX, [-1, 1], [-3, 3]);
-
-  // Subtle parallax for 3D background ring inside chat area
   const bgX = useTransform(smoothX, [-1, 1], [-10, 10]);
   const bgY = useTransform(smoothY, [-1, 1], [-10, 10]);
 
-  // Interactive Orange Cursor Spotlight
   const cursorSpotlight = useMotionTemplate`radial-gradient(280px circle at ${mousePxX}% ${mousePxY}%, rgba(232, 93, 42, 0.14), rgba(232, 93, 42, 0.03) 45%, transparent 72%)`;
 
   useEffect(() => {
@@ -233,7 +403,7 @@ export default function ChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-[999] font-sans [perspective:1200px] sm:bottom-5 sm:right-5">
+    <div className="fixed bottom-3 right-3 z-[999] font-sans [perspective:1200px] sm:bottom-5 sm:right-5">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -249,7 +419,7 @@ export default function ChatWidget() {
                 ? { rotateX, rotateY, transformStyle: "preserve-3d" }
                 : undefined
             }
-            className="relative mb-3 flex max-h-[calc(100vh-96px)] w-[min(340px,calc(100vw-2rem))] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-zinc-950/15 bg-white shadow-[0_24px_60px_rgba(24,24,27,0.16)] sm:w-[375px]"
+            className="relative mb-3 flex max-h-[calc(100vh-110px)] w-[min(340px,calc(100vw-1.5rem))] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-zinc-950/15 bg-white shadow-[0_24px_60px_rgba(24,24,27,0.16)] sm:w-[375px]"
           >
             {/* Interactive Orange Cursor Spotlight */}
             {canTrackPointer && (
@@ -305,7 +475,7 @@ export default function ChatWidget() {
               </button>
             </div>
 
-            {/* Messages Area with Subtle 3D Grid & Floating Orbital Ring */}
+            {/* Messages Area */}
             <div className="relative min-h-[200px] flex-1 overflow-hidden bg-[#F7F6F2]">
               <div
                 aria-hidden="true"
@@ -409,7 +579,7 @@ export default function ChatWidget() {
         )}
       </AnimatePresence>
 
-      {/* Floating 3D Robot Toggle + Hover Speech Bubble */}
+      {/* Full-Body Floating 3D Robot Trigger + Hover Speech Bubble */}
       <div
         className="relative ml-auto flex w-fit items-center justify-end"
         onMouseEnter={() => setHovered(true)}
@@ -422,38 +592,27 @@ export default function ChatWidget() {
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: 8, scale: 0.94 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none relative mr-3 hidden items-center gap-2 whitespace-nowrap rounded-2xl border border-zinc-950/10 bg-white px-3.5 py-2 text-xs font-bold text-zinc-950 shadow-[0_12px_28px_rgba(24,24,27,0.14)] sm:flex"
+              className="pointer-events-none relative mr-2 hidden items-center gap-2 whitespace-nowrap rounded-2xl border border-zinc-950/10 bg-white px-3.5 py-2 text-xs font-bold text-zinc-950 shadow-[0_12px_28px_rgba(24,24,27,0.14)] sm:flex"
             >
-              <span className="h-2 w-2 rounded-full bg-[#E85D2A] animate-pulse" />
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#E85D2A]" />
               <span>
                 Hi! I&apos;m{" "}
                 <span className="text-[#E85D2A]">Zohaib&apos;s Assistant</span>
               </span>
-              {/* Speech Bubble Pointer */}
               <span className="absolute -right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 border-r border-t border-zinc-950/10 bg-white" />
             </motion.div>
           )}
         </AnimatePresence>
 
-        <motion.button
-          type="button"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-label="Toggle AI Chat"
-          animate={open ? { y: 0 } : { y: [0, -5, 0] }}
-          transition={
-            open
-              ? { duration: 0.2 }
-              : { duration: 3, repeat: Infinity, ease: "easeInOut" }
-          }
-          whileHover={{ scale: 1.08, y: -4 }}
-          whileTap={{ scale: 0.95 }}
-          className={`relative flex h-14 w-14 items-center justify-center rounded-2xl border transition-colors duration-200 sm:h-16 sm:w-16 ${
-            open
-              ? "border-zinc-950/10 bg-zinc-950 text-white shadow-[0_14px_30px_rgba(24,24,27,0.28)] hover:bg-[#E85D2A]"
-              : "border-[#E85D2A]/35 bg-gradient-to-br from-zinc-900 via-zinc-950 to-zinc-900 shadow-[0_16px_34px_rgba(24,24,27,0.32),0_0_24px_rgba(232,93,42,0.22)] hover:border-[#E85D2A]"
-          }`}
-        >
-          {open ? (
+        {open ? (
+          <motion.button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Close AI Chat"
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.94 }}
+            className="flex h-12 w-12 items-center justify-center rounded-2xl border border-zinc-950/10 bg-zinc-950 text-white shadow-[0_14px_30px_rgba(24,24,27,0.28)] transition-colors hover:bg-[#E85D2A] sm:h-14 sm:w-14"
+          >
             <svg
               className="h-5 w-5"
               fill="none"
@@ -467,17 +626,19 @@ export default function ChatWidget() {
                 d="M6 18L18 6M6 6l12 12"
               />
             </svg>
-          ) : (
-            <>
-              <Robot3DIcon />
-              {/* Live Online Pulse Dot */}
-              <span className="absolute -right-1 -top-1 flex h-3.5 w-3.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E85D2A] opacity-75" />
-                <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-white bg-[#E85D2A]" />
-              </span>
-            </>
-          )}
-        </motion.button>
+          </motion.button>
+        ) : (
+          <motion.button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open Zohaib AI Assistant"
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.95 }}
+            className="relative cursor-pointer border-0 bg-transparent p-0 focus:outline-none"
+          >
+            <Robot3DFullBody hovered={hovered} />
+          </motion.button>
+        )}
       </div>
     </div>
   );
